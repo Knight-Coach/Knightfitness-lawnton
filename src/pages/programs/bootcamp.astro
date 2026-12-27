@@ -1,0 +1,381 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import SiteHeader from '~/components/kf/SiteHeader.astro';
+import SiteFooter from '~/components/kf/SiteFooter.astro';
+import '~/styles/program.css';
+import '~/styles/pages/programs-bootcamp.css';
+
+const metadata = {
+  "title": "Bootcamp | Knight Fitness Lawnton",
+  "description": "Bootcamp at Knight Fitness Lawnton — high-energy, coach-led group sessions that build strength, burn fat and keep you accountable in North Brisbane."
+};
+---
+
+<Layout metadata={metadata} enquiry={{"program":"bootcamp","launcher":true}}>
+  <script slot="head" type="application/ld+json" is:inline>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HealthClub",
+   "@id": "https://www.knightfitness-lawnton.com.au/",
+   "name": "Knight Fitness Lawnton",
+   "url": "https://www.knightfitness-lawnton.com.au/",
+   "image": "https://www.knightfitness-lawnton.com.au/og-image.jpg",
+   "logo": "https://www.knightfitness-lawnton.com.au/assets/lov/logo-dark.webp",
+   "telephone": "+61452519877",
+   "email": "info@knightfitness.com.au",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "664 Gympie Road",
+    "addressLocality": "Lawnton",
+    "addressRegion": "QLD",
+    "postalCode": "4501",
+    "addressCountry": "AU"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -27.280437,
+    "longitude": 152.977289
+   },
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=Knight+Fitness+Lawnton+664+Gympie+Road",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "opens": "04:50",
+     "closes": "19:15"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Friday",
+     "opens": "04:50",
+     "closes": "18:25"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Saturday",
+     "opens": "05:30",
+     "closes": "10:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Sunday",
+     "opens": "07:00",
+     "closes": "07:45"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.knightfitness-lawnton.com.au/programs/bootcamp#webpage",
+   "url": "https://www.knightfitness-lawnton.com.au/programs/bootcamp",
+   "name": "Bootcamp | Knight Fitness Lawnton",
+   "description": "High-energy, coach-led group training at Knight Fitness Lawnton.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.knightfitness-lawnton.com.au/#website",
+    "url": "https://www.knightfitness-lawnton.com.au/",
+    "name": "Knight Fitness Lawnton"
+   },
+   "about": {
+    "@id": "https://www.knightfitness-lawnton.com.au/"
+   },
+   "inLanguage": "en-AU"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.knightfitness-lawnton.com.au/programs/bootcamp#service",
+   "name": "Bootcamp",
+   "serviceType": "Group fitness coaching",
+   "provider": {
+    "@id": "https://www.knightfitness-lawnton.com.au/"
+   },
+   "areaServed": "Lawnton QLD and North Brisbane",
+   "url": "https://www.knightfitness-lawnton.com.au/programs/bootcamp"
+  }
+ ]
+}
+  </script>
+
+  <SiteHeader contactHref="/contact?program=bootcamp" />
+
+
+  <main id="main">
+  <header class="pp-hero">
+    <div class="pp-hero-bg">
+      <img src="/assets/lov/bootcamp-group.webp" alt="Bootcamp at Knight Fitness Lawnton" loading="eager" width="1600" height="1170" decoding="async" fetchpriority="high" srcset="/assets/lov/bootcamp-group-640.webp 640w, /assets/lov/bootcamp-group-1024.webp 1024w, /assets/lov/bootcamp-group.webp 1600w" sizes="100vw">
+    </div>
+    <div class="pp-hero-content">
+      <div class="pp-hero-eyebrow">Most Popular</div>
+      <h1>BOOTCAMP</h1>
+      <div class="pp-hero-tag">Team Training · Group Coaching</div>
+    </div>
+  </header>
+
+  <div class="pp-trustbar">
+    <div class="pp-trustbar-inner">
+      <div class="pp-trust-item"><span class="pp-trust-stars">★★★★★</span> 5.0 on Google <span class="pp-trust-sub">· 500+ reviews</span></div>
+      <div class="pp-trust-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>First Aid &amp; CPR Certified</div>
+      <div class="pp-trust-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>Fully Insured</div>
+    </div>
+  </div>
+
+  <section class="pp-section">
+    <div class="pp-eyebrow">The Program</div>
+    <h2>HIGH-ENERGY GROUP COACHING THAT ACTUALLY WORKS.</h2>
+    <p class="pp-lead">Bootcamp is the heartbeat of Knight Fitness. Coach-led group sessions built to get you fitter, stronger, and more consistent — without the guesswork of training alone.</p>
+    <p>Every session has a coach in the room programming, demonstrating, scaling, and pushing the energy. You'll move through structured strength, conditioning, and mobility work alongside a crew of locals who'll quickly start noticing when you're not there. That's the magic — accountability you don't have to manufacture yourself.</p>
+
+    <div class="pp-meta">
+      <div class="pp-meta-item">
+        <div class="pp-meta-label">Session Length</div>
+        <div class="pp-meta-value">45 MIN</div>
+        <div class="pp-meta-sub">Warm-up, train, cool-down</div>
+      </div>
+      <div class="pp-meta-item">
+        <div class="pp-meta-label">Group Size</div>
+        <div class="pp-meta-value">UP TO 15</div>
+        <div class="pp-meta-sub">Coach-led every minute</div>
+      </div>
+      <div class="pp-meta-item">
+        <div class="pp-meta-label">Best For</div>
+        <div class="pp-meta-value">ALL LEVELS</div>
+        <div class="pp-meta-sub">Fully scalable</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section alt">
+    <div class="pp-section-inner">
+      <div class="pp-cols">
+        <div class="pp-col">
+          <div class="pp-eyebrow">Who It's For</div>
+          <h3>BUILT FOR REAL PEOPLE.</h3>
+          <ul class="pp-list">
+            <li>Anyone who wants results without a personal-trainer price tag</li>
+            <li>Beginners who need structure and someone to actually teach them</li>
+            <li>Experienced lifters who want energy, accountability and community</li>
+            <li>Busy parents, shift workers, and tradies — multiple times daily</li>
+            <li>Anyone returning to training after a long layoff</li>
+          </ul>
+        </div>
+        <div class="pp-col">
+          <div class="pp-eyebrow">What You Get</div>
+          <h3>EVERYTHING TO MAKE IT STICK.</h3>
+          <ul class="pp-list">
+            <li>Coach-led every single session — no algorithm-spat workouts</li>
+            <li>Structured weekly programming for real progress</li>
+            <li>Strength, conditioning and mobility in every block</li>
+            <li>Nutrition guidance to back up the training</li>
+            <li>A community of locals training right next to you</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-feature" style="background-image:url('/assets/lov/bootcamp/red-shirts-outside-sm.jpg');background-image:image-set(url('/assets/lov/bootcamp/red-shirts-outside-sm-1024.webp') type('image/webp'), url('/assets/lov/bootcamp/red-shirts-outside-sm.jpg') type('image/jpeg'))">
+    <div class="pp-feature-content">
+      <div class="pp-feature-eyebrow">The Knight Fitness Crew</div>
+      <h2>YOU VERSUS YESTERDAY —<br>EVERY SINGLE SESSION.</h2>
+      <p>No mirrors and headphones. Just a room full of locals who show up, work hard, and drag each other a little further every day. Come find your crew.</p>
+    </div>
+  </section>
+
+  <section class="pp-section pp-fit">
+    <div class="pp-eyebrow">Is This Really For Me?</div>
+    <h2>READ THESE OUT LOUD. IF EVEN ONE LANDS, YOU BELONG HERE.</h2>
+    <div class="pp-fit-grid">
+      <div class="pp-fit-item"><div class="pp-fit-check">✓</div><div class="pp-fit-text">You want results without paying personal-trainer prices.</div></div>
+      <div class="pp-fit-item"><div class="pp-fit-check">✓</div><div class="pp-fit-text">You've started and stopped training more times than you can count.</div></div>
+      <div class="pp-fit-item"><div class="pp-fit-check">✓</div><div class="pp-fit-text">You'd rather a coach watching your form than guess your way through a workout.</div></div>
+      <div class="pp-fit-item"><div class="pp-fit-check">✓</div><div class="pp-fit-text">You want energy and accountability — not headphones and a mirror.</div></div>
+      <div class="pp-fit-item"><div class="pp-fit-check">✓</div><div class="pp-fit-text">Mornings, lunchtimes, or evenings need to fit around real life.</div></div>
+      <div class="pp-fit-item"><div class="pp-fit-check">✓</div><div class="pp-fit-text">You're a total beginner — or you've trained for years. Both belong here.</div></div>
+    </div>
+    <p class="pp-fit-foot"><strong>Still unsure?</strong> Getting in touch is exactly how you find out. No pressure, no contract — just come and try a session.</p>
+  </section>
+
+  <section class="pp-section">
+    <div class="pp-eyebrow">Session Types</div>
+    <h2>EIGHT SESSION STYLES. NEVER THE SAME WEEK TWICE.</h2>
+    <p class="pp-lede">Our weekly timetable rotates through eight distinct session styles — so your body keeps adapting, your training stays fun, and you build a complete level of fitness instead of grinding the same workout over and over.</p>
+    <div class="pp-styles-grid">
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v10M8 5v14M16 5v14M20 7v10M8 12h8"/></svg></div>
+        <h3>Strength &amp; Conditioning</h3>
+        <p>Classic S&amp;C — get stronger under the bar, fitter under load. Compound lifts paired with smart conditioning so you build muscle and burn fat in the same session.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 14l.7 1.6L21 16l-1.3.6L19 18l-.6-1.4L17 16l1.4-.4z"/></svg></div>
+        <h3>Fusion</h3>
+        <p>A blend of strength, cardio and core in one flowing session. Variety that keeps the body guessing and the brain switched on — never the same workout twice.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L14 7l-3 5-2-3z"/></svg></div>
+        <h3>Tough Enough</h3>
+        <p>Our hardest session of the week. Higher intensity, longer engine work, properly scaled — the one you'll be glad you survived when you walk out the door.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.5-2.5 1-3 .2 1 1 1.5 1.5 1.5C10 7 11 4 12 2z"/></svg></div>
+        <h3>Coaches Choice</h3>
+        <p>Your coach pulls together the best of everything they know works. Could be partner work, a benchmark, or something brand new — always a great session.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 8-5 13-9 13z"/><path d="M4 20c2-4 5-6 9-7"/></svg></div>
+        <h3>Stretch &amp; Recovery</h3>
+        <p>Mobility, breathwork, and guided stretching to undo the desk, the kids, and the heavy weeks. Train hard, recover smart — the session most people skip and shouldn't.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Plyo Jam</h3>
+        <p>Move to the beat, burn calories, and actually enjoy it. Simple dance combos mixed with athletic drills — keep it low-impact or explode into the plyo moves when you're ready.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/></svg></div>
+        <h3>Boxing</h3>
+        <p>Pads, combos, footwork and conditioning rounds. The most fun way to torch calories, sharpen coordination and leave every bit of stress on the gym floor.</p>
+      </div>
+      <div class="pp-style-card">
+        <div class="pp-style-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>Warrior Circuit</h3>
+        <p>Pure circuit training — multiple stations, short work intervals, minimal rest. Move station to station as a crew, hitting every muscle group and your engine all at once.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-split">
+    <div class="pp-split-img"><picture><source type="image/webp" srcset="/assets/lov/bootcamp/coach-with-member-640.webp 640w, /assets/lov/bootcamp/coach-with-member-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 50vw"><img src="/assets/lov/bootcamp/coach-with-member.jpeg" alt="A Knight Fitness coach guiding a member through a lift" loading="lazy" width="1470" height="1340" decoding="async"></picture></div>
+    <div>
+      <div class="pp-eyebrow">Coached, Not Supervised</div>
+      <h3 class="pp-split-h">EYES ON EVERY REP.</h3>
+      <p style="color:var(--kf-gray-dark); font-size:1.05rem; line-height:1.65;">There's always a coach in the room — cueing your technique, loading the bar to the right weight for you today, and pushing you exactly as hard as you need. You're never left to guess, and you're never just a number on a leaderboard.</p>
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <div class="pp-eyebrow">What Bootcamp Is NOT</div>
+    <h2>LET'S CLEAR UP A FEW MISCONCEPTIONS.</h2>
+    <div class="pp-isnot-grid">
+      <div class="pp-isnot-card"><div class="pp-isnot-x">✕</div><div class="pp-isnot-title">Not A Punishment Workout</div><div class="pp-isnot-body">We don't measure success in spew buckets or shame. Hard work, yes. Suffering for its own sake, never.</div></div>
+      <div class="pp-isnot-card"><div class="pp-isnot-x">✕</div><div class="pp-isnot-title">Not The Army</div><div class="pp-isnot-body">No yelling. No humiliation. No "mate I'm trying to break you." Just real coaching from people who want you to win.</div></div>
+      <div class="pp-isnot-card"><div class="pp-isnot-x">✕</div><div class="pp-isnot-title">Not Random Sweat</div><div class="pp-isnot-body">Every session is programmed. Tuesday looks different to Wednesday because it's a plan — not a guess.</div></div>
+    </div>
+  </section>
+
+  <section class="pp-testimonials">
+    <div class="pp-testimonials-inner">
+      <div class="pp-eyebrow">Real Bootcamp Members</div>
+      <h2>WHAT PEOPLE TRAINING IN THE ROOM RIGHT NOW ACTUALLY SAY.</h2>
+      <p class="pp-testimonials-sub">Pulled straight from Google reviews — every word from someone who walks through the door each week.</p>
+      <div class="pp-testimonials-grid">
+        <div class="pp-quote"><div class="pp-quote-stars">★★★★★</div><p class="pp-quote-text">"The bootcamp energy is contagious. I look forward to my 5:40am sessions which is something I never thought I'd say."</p><div class="pp-quote-author"><div class="pp-quote-avatar">OT</div><div><div class="pp-quote-name">Olivia Tanner</div><div class="pp-quote-meta">Bootcamp · 5 weeks ago</div></div></div></div>
+        <div class="pp-quote"><div class="pp-quote-stars">★★★★★</div><p class="pp-quote-text">"Best investment I've made in my health. The bootcamp sessions are tough but so worth it. Down 9kg already."</p><div class="pp-quote-author"><div class="pp-quote-avatar">MB</div><div><div class="pp-quote-name">Michael Brown</div><div class="pp-quote-meta">Bootcamp · 3 weeks ago</div></div></div></div>
+        <div class="pp-quote"><div class="pp-quote-stars">★★★★★</div><p class="pp-quote-text">"The 5:40am Bootcamp crew has become my anchor. I've lost the weight, my anxiety is dramatically better, and I have energy I haven't felt since my twenties."</p><div class="pp-quote-author"><div class="pp-quote-avatar">YC</div><div><div class="pp-quote-name">Yasmin Cordeiro</div><div class="pp-quote-meta">Bootcamp · 2 months ago</div></div></div></div>
+        <div class="pp-quote"><div class="pp-quote-stars">★★★★★</div><p class="pp-quote-text">"Over 500 classes in 4 years and I finally reached my goal weight. I genuinely couldn't have done it without the coaches — they truly have your best interests at heart."</p><div class="pp-quote-author"><div class="pp-quote-avatar">BC</div><div><div class="pp-quote-name">Bec Casey</div><div class="pp-quote-meta">Bootcamp · 4 years training</div></div></div></div>
+        <div class="pp-quote"><div class="pp-quote-stars">★★★★★</div><p class="pp-quote-text">"It's so much more than a gym. The atmosphere inside these walls is genuinely encouraging, friendly and supportive — I feel incredibly lucky to be part of the Knight community."</p><div class="pp-quote-author"><div class="pp-quote-avatar">FG</div><div><div class="pp-quote-name">Felisa Golingi</div><div class="pp-quote-meta">Bootcamp · Google Review</div></div></div></div>
+        <div class="pp-quote"><div class="pp-quote-stars">★★★★★</div><p class="pp-quote-text">"Nearly 3 years in and I couldn't imagine training anywhere else. Everyone's supportive and genuinely wants to see each other succeed. The trainers are knowledgeable and motivating."</p><div class="pp-quote-author"><div class="pp-quote-avatar">FT</div><div><div class="pp-quote-name">Ferg &amp; Jo Tearikiaua</div><div class="pp-quote-meta">Bootcamp · 3 years training</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section alt">
+    <div class="pp-section-inner">
+      <div class="pp-eyebrow">The Crew</div>
+      <h2>YOU'LL FIT RIGHT IN.</h2>
+      <p style="color:var(--kf-gray-dark); max-width:700px;">Real members, real sessions. This is the crew you'll be training next to from day one.</p>
+      <div class="pp-gallery">
+        <picture><source type="image/webp" srcset="/assets/lov/bootcamp/crew-selfie-sm-640.webp 640w, /assets/lov/bootcamp/crew-selfie-sm-1024.webp 1024w" sizes="(max-width: 700px) 50vw, 300px"><img src="/assets/lov/bootcamp/crew-selfie-sm.jpg" alt="Knight Fitness Bootcamp crew selfie" loading="lazy" width="1200" height="1116" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/lov/bootcamp/high-five-sm-640.webp 640w, /assets/lov/bootcamp/high-five-sm-1024.webp 1024w" sizes="(max-width: 700px) 50vw, 300px"><img src="/assets/lov/bootcamp/high-five-sm.jpg" alt="Bootcamp members sharing a high five" loading="lazy" width="1200" height="1151" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/lov/bootcamp/coach-with-member-640.webp 640w, /assets/lov/bootcamp/coach-with-member-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 50vw"><img src="/assets/lov/bootcamp/coach-with-member.jpeg" alt="Coach guiding a member through a lift" loading="lazy" width="1470" height="1340" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/lov/bootcamp/storefront-640.webp 640w, /assets/lov/bootcamp/storefront-1024.webp 1024w" sizes="(max-width: 700px) 50vw, 300px"><img src="/assets/lov/bootcamp/storefront.jpg" alt="The Knight Fitness Lawnton gym on Gympie Road" loading="lazy" width="1400" height="1395" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/lov/bootcamp/red-shirts-outside-sm-640.webp 640w, /assets/lov/bootcamp/red-shirts-outside-sm-1024.webp 1024w" sizes="(max-width: 700px) 50vw, 300px"><img src="/assets/lov/bootcamp/red-shirts-outside-sm.jpg" alt="Knight Fitness crew in red shirts outside the gym" loading="lazy" width="1200" height="1058" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/lov/bootcamp/big-group-flex-sm-640.webp 640w" sizes="(max-width: 700px) 50vw, 300px"><img src="/assets/lov/bootcamp/big-group-flex-sm.jpg" alt="Big Bootcamp group flexing after a session" loading="lazy" width="940" height="788" decoding="async"></picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section">
+    <div class="pp-eyebrow">When It Runs</div>
+    <h2>A SESSION TO FIT EVERY SCHEDULE.</h2>
+    <p style="color:var(--kf-gray-dark); max-width: 760px;">Multiple coached Bootcamp sessions every weekday, plus Saturday and Sunday mornings. The weekday times stay the same Monday to Friday, so it's easy to lock training into your routine.</p>
+    <div class="pp-sched-groups">
+      <div class="pp-sched-group">
+        <div class="pp-sched-head">Weekday Mornings</div>
+        <div class="pp-sched-sub">Monday – Friday</div>
+        <div class="pp-times">
+          <span>4:50am</span>
+          <span>5:40am</span>
+          <span>6:30am</span>
+          <span>7:30am</span>
+          <span>9:30am</span>
+        </div>
+        <div class="pp-sched-note">7:30am runs Mon, Wed &amp; Fri</div>
+      </div>
+      <div class="pp-sched-group">
+        <div class="pp-sched-head">Afternoons &amp; Evenings</div>
+        <div class="pp-sched-sub">Monday – Friday</div>
+        <div class="pp-times">
+          <span>4:00pm</span>
+          <span>4:50pm</span>
+          <span>5:40pm</span>
+          <span>6:30pm</span>
+        </div>
+        <div class="pp-sched-note">6:30pm runs Mon – Thu</div>
+      </div>
+      <div class="pp-sched-group">
+        <div class="pp-sched-head">Weekend</div>
+        <div class="pp-sched-sub">Saturday &amp; Sunday</div>
+        <div class="pp-times">
+          <span>Sat 5:30am</span>
+          <span>Sat 6:30am</span>
+          <span>Sat 7:30am</span>
+          <span>Sat 8:30am</span>
+          <span>Sat 9:15am</span>
+          <span>Sun 7:00am</span>
+        </div>
+      </div>
+    </div>
+    <p class="pp-sched-link"><a href="/#schedule">View the full weekly timetable →</a></p>
+  </section>
+
+  <section class="pp-cta-block">
+    <h2>COME SEE THE GYM FOR YOURSELF.</h2>
+    <p>45-minute sessions, coached start to finish. No contract, no pressure. Get in touch and we'll find you a time that suits.</p>
+    <a href="/contact?program=bootcamp" class="pp-cta-big" data-kf-open>Contact us</a>
+    <div class="pp-cta-fine">No pressure · No contracts · A coach will be in touch within 1 business day.</div>
+    <p class="form-privacy">We only use your details to reply to your enquiry. See our <a href="/privacy">privacy policy</a>.</p>
+  </section>
+
+  <section class="pp-section">
+    <div class="pp-eyebrow">Other Programs</div>
+    <h2 style="margin-bottom: 0.5rem;">NOT QUITE THE RIGHT FIT?</h2>
+    <p style="color:var(--kf-gray-dark);">Have a look at the rest of what we offer.</p>
+    <div class="pp-others">
+      <a class="pp-other" href="/programs/mens">
+        <div class="pp-other-tag">Semi-Private</div>
+        <div class="pp-other-name">Men's Club</div>
+        <div class="pp-other-arrow">Learn more →</div>
+      </a>
+      <a class="pp-other" href="/programs/womens">
+        <div class="pp-other-tag">Semi-Private</div>
+        <div class="pp-other-name">Women's Club</div>
+        <div class="pp-other-arrow">Learn more →</div>
+      </a>
+      <a class="pp-other" href="https://www.youngknights.com.au" target="_blank" rel="noopener noreferrer">
+        <div class="pp-other-tag">Ages 10–17</div>
+        <div class="pp-other-name">Young Knights</div>
+        <div class="pp-other-arrow">Learn more →</div>
+      </a>
+    </div>
+  </section>
+  </main>
+  <SiteFooter />
+</Layout>

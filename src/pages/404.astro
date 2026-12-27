@@ -1,0 +1,25 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import '~/styles/pages/404.css';
+
+const metadata = {
+  "title": "Page not found — Knight Fitness Lawnton",
+  "description": "The page you're after has moved or never existed. Let's get you back to where the work happens.",
+  "robots": "noindex"
+};
+---
+
+<Layout metadata={metadata} enquiry={{"program":null,"launcher":false}}>
+
+
+<main class="wrap" id="main">
+    <div class="code" aria-hidden="true">404</div>
+    <h1>This Rep Doesn't Exist</h1>
+    <p>The page you're after has moved or never existed. Let's get you back to where the work happens.</p>
+    <div class="btns">
+      <a class="btn primary" href="/">Back to home</a>
+      <a class="btn ghost" href="/contact" data-kf-open>Contact us</a>
+    </div>
+    <p class="small-links"><a href="tel:+61452519877">0452 519 877</a> · <a href="/privacy">Privacy policy</a></p>
+  </main>
+</Layout>

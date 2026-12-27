@@ -1,0 +1,51 @@
+    /* Eight session styles (added from current program content) */
+    .pp-lede { font-size: 1.05rem; line-height: 1.6; color: var(--kf-gray-dark); max-width: 800px; margin-bottom: 0.5rem; }
+    .pp-styles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.75rem; }
+    @media (max-width: 900px) { .pp-styles-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .pp-styles-grid { grid-template-columns: 1fr; } }
+    .pp-style-card { background: white; border: 1px solid #eee; border-radius: 0.85rem; padding: 1.35rem; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .pp-style-card:hover { border-color: var(--kf-red); transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,0.07); }
+    .pp-style-icon { width: 44px; height: 44px; border-radius: 11px; background: rgba(227,30,36,0.12); color: var(--kf-red); display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; }
+    .pp-style-icon svg { width: 22px; height: 22px; }
+    .pp-style-card h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: 0.03em; color: var(--kf-black); margin-bottom: 0.45rem; }
+    .pp-style-card p { font-size: 0.85rem; line-height: 1.5; color: var(--kf-gray-dark); }
+    /* Crew gallery */
+    .pp-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin-top: 1.5rem; }
+    @media (max-width: 780px) { .pp-gallery { grid-template-columns: repeat(2, 1fr); } }
+    .pp-gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.75rem; display: block; }
+    /* Expanded schedule groups */
+    .pp-sched-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    @media (max-width: 820px) { .pp-sched-groups { grid-template-columns: 1fr; } }
+    .pp-sched-group { background: white; border: 1px solid #eee; border-radius: 0.85rem; padding: 1.5rem; }
+    .pp-sched-head { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 0.03em; color: var(--kf-black); line-height: 1; }
+    .pp-sched-sub { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--kf-red); margin: 0.5rem 0 1rem; }
+    .pp-sched-group .pp-times { margin-top: 0; gap: 0.5rem; }
+    .pp-sched-group .pp-times span { background: var(--kf-gray); border-color: #ececec; }
+    .pp-sched-note { font-size: 0.78rem; color: var(--kf-gray-dark); margin-top: 0.85rem; font-style: italic; }
+    .pp-sched-link { margin-top: 1.75rem; font-size: 0.9rem; }
+    .pp-sched-link a { color: var(--kf-red); font-weight: 700; text-decoration: none; }
+    .pp-sched-link a:hover { text-decoration: underline; }
+    /* Trust bar */
+    .pp-trustbar { background: white; border-bottom: 1px solid #eee; padding: 1.1rem 2rem; }
+    .pp-trustbar-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 2.25rem; }
+    .pp-trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; color: var(--kf-black); }
+    .pp-trust-item svg { color: var(--kf-red); flex: none; }
+    .pp-trust-stars { color: #FBBC05; letter-spacing: 0.08em; }
+    .pp-trust-sub { color: var(--kf-gray-dark); font-weight: 600; }
+
+    /* Full-bleed motivational photo band */
+    .pp-feature { position: relative; min-height: 460px; display: flex; align-items: center; background-size: cover; background-position: center; }
+    .pp-feature::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,18,18,0.9) 0%, rgba(18,18,18,0.55) 55%, rgba(18,18,18,0.25) 100%); }
+    .pp-feature-content { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+    .pp-feature-eyebrow { color: var(--kf-red); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1rem; }
+    .pp-feature h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 0.98; letter-spacing: 0.02em; color: #fff; margin-bottom: 1.25rem; max-width: 780px; }
+    .pp-feature p { color: rgba(255,255,255,0.85); font-size: 1.05rem; line-height: 1.6; max-width: 580px; }
+    @media (max-width: 700px) { .pp-feature { min-height: 400px; } .pp-feature::before { background: linear-gradient(180deg, rgba(18,18,18,0.6), rgba(18,18,18,0.85)); } }
+
+    /* Image + text split */
+    .pp-split { max-width: 1100px; margin: 0 auto; padding: 4.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 820px) { .pp-split { grid-template-columns: 1fr; gap: 1.75rem; padding: 3.5rem 2rem; } }
+    .pp-split-img { border-radius: 1rem; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 18px 44px rgba(0,0,0,0.16); }
+    .pp-split-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pp-split-h { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; letter-spacing: 0.02em; color: var(--kf-black); margin-bottom: 1.1rem; }
+  

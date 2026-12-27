@@ -1,0 +1,61 @@
+---
+import '~/assets/styles/tailwind.css';
+
+import { I18N } from 'astrowind:config';
+
+import CommonMeta from '~/components/common/CommonMeta.astro';
+import Favicons from '~/components/Favicons.astro';
+import Metadata from '~/components/common/Metadata.astro';
+
+import type { MetaData, EnquiryOptions } from '~/types';
+
+export interface Props {
+  metadata: MetaData;
+  /** Load /components/enquiry-form.js (iframe resizing, kfTrackLead, the enquiry sheet). */
+  enquiry?: EnquiryOptions | false;
+  /** Preload the Bebas Neue + Lato woff2 files (pages on the shared Knight Fitness stylesheets). */
+  preloadBrandFonts?: boolean;
+  /** Where the skip link points. Pages without a <main id="main"> can turn it off. */
+  skipTo?: string | false;
+  bodyClass?: string;
+}
+
+const { metadata, enquiry = false, preloadBrandFonts = true, skipTo = '#main', bodyClass } = Astro.props;
+const { language, textDirection } = I18N;
+---
+
+<!doctype html>
+<html lang={language} dir={textDirection}>
+  <head>
+    <!-- GA4 (G-LPDJZ1128B) + Meta Pixel (408666429737807), and window.kfTrackLead(). -->
+    <script is:inline src="/assets/kf-tracking.js?v=2" async></script>
+    <CommonMeta />
+    <Metadata {...metadata} />
+    <Favicons />
+    {
+      preloadBrandFonts && (
+        <>
+          <link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href="/assets/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+        </>
+      )
+    }
+    <slot name="head" />
+  </head>
+
+  <body class={bodyClass}>
+    {skipTo && <a class="kf-skip" href={skipTo}>Skip to content</a>}
+    <slot />
+    {
+      enquiry && (
+        <script
+          is:inline
+          src="/components/enquiry-form.js?v=4"
+          data-program={enquiry.program || undefined}
+          data-launcher={enquiry.launcher ? '' : undefined}
+          defer
+        />
+      )
+    }
+  </body>
+</html>

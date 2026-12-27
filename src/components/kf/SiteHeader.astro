@@ -1,0 +1,108 @@
+---
+import { programLinks, mainLinks } from '~/navigation';
+import '~/styles/site-header.css';
+
+export interface Props {
+  /** "Contact us" destination (program pages pass ?program=… so the right coach is tagged). */
+  contactHref?: string;
+  /** The homepage logo jumps to the top of the page. */
+  logoHref?: string;
+  /** Homepage: the logo is the LCP candidate on phones. */
+  priority?: boolean;
+}
+
+const { contactHref = '/contact', logoHref = '/', priority = false } = Astro.props;
+const ext = (l: { external?: boolean }) => (l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+
+<nav class="nav-wrapper" id="main-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href={logoHref} aria-label="Knight Fitness Lawnton home" class="nav-logo">
+      <img
+        loading="eager"
+        fetchpriority={priority ? 'high' : undefined}
+        decoding="async"
+        src="/assets/lov/logo-light-360.webp"
+        alt="Knight Fitness Lawnton"
+        class="logo"
+        id="nav-logo-img"
+        width="360"
+        height="126"
+      />
+    </a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="/programs" class="nav-dropdown-trigger" aria-haspopup="true">
+          Programs
+          <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"
+            ><path d="M6 9l6 6 6-6"></path></svg
+          >
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          {programLinks.map((l) => <a href={l.href} role="menuitem" {...ext(l)}>{l.text}</a>)}
+          <a href="/programs" role="menuitem" class="nav-dropdown-all">All programs &rarr;</a>
+        </div>
+      </div>
+      {mainLinks.map((l) => <a href={l.href}>{l.text}</a>)}
+      <a class="nav-cta" href={contactHref} data-kf-open="">Contact us</a>
+    </div>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav" inert>
+  <div class="mobile-nav-panel">
+    <a href="/programs">Programs</a>
+    <div class="mobile-subnav">
+      {programLinks.map((l) => <a href={l.href} {...ext(l)}>{l.text}</a>)}
+    </div>
+    {mainLinks.map((l) => <a href={l.href}>{l.text}</a>)}
+    <a class="nav-cta" href={contactHref} data-kf-open="">Contact us</a>
+  </div>
+</div>
+
+<script>
+  // Nav scroll state (transparent over the hero → solid, logo swap) + mobile drawer.
+  const nav = document.getElementById('main-nav');
+  const logo = document.getElementById('nav-logo-img') as HTMLImageElement | null;
+  const toggle = nav?.querySelector<HTMLButtonElement>('.nav-toggle');
+  const drawer = document.getElementById('mobile-nav');
+
+  if (nav) {
+    let last: boolean | null = null;
+    const onScroll = () => {
+      const scrolled = window.scrollY > 60;
+      if (scrolled === last) return;
+      last = scrolled;
+      nav.classList.toggle('scrolled', scrolled);
+      if (logo) logo.src = scrolled ? '/assets/lov/logo-dark-360.webp' : '/assets/lov/logo-light-360.webp';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  if (toggle && drawer) {
+    const setOpen = (open: boolean) => {
+      drawer.classList.toggle('open', open);
+      nav?.classList.toggle('nav-open', open);
+      drawer.inert = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) drawer.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    drawer.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === drawer || t.closest('.mobile-nav-panel a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

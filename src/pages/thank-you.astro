@@ -1,0 +1,47 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import SiteHeader from '~/components/kf/SiteHeader.astro';
+import SiteFooter from '~/components/kf/SiteFooter.astro';
+import '~/styles/lovable-home.css';
+import '~/styles/pages/thank-you.css';
+
+const metadata = {
+  "title": "Thanks for your message — Knight Fitness Lawnton",
+  "description": "Thanks for getting in touch with Knight Fitness Lawnton. A coach will be in touch soon.",
+  "robots": "noindex, follow"
+};
+---
+
+<Layout metadata={metadata} enquiry={{"program":null,"launcher":false}}>
+
+
+  <SiteHeader />
+
+
+  <main id="main">
+  <!-- Post-enquiry confirmation. The enquiry form confirms inline and reports the lead itself
+       (components/enquiry-form.js -> kfTrackLead, once per enquiry). This page deliberately does
+       NOT fire a GA4/Meta lead event, so visiting or reloading it can never double-count.
+       /message-received redirects here (vercel.json). -->
+  <section class="programs-hero ty-hero">
+    <div class="container">
+      <div class="programs-hero-inner">
+        <div class="ty-check" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h1 class="programs-hero-title">THANKS, WE'VE GOT <span class="programs-hero-accent">YOUR MESSAGE</span></h1>
+        <p class="programs-hero-sub">A coach will be in touch soon, usually the same day. Keep an eye on your phone for a call or SMS from us.</p>
+        <ol class="ty-next" aria-label="What happens next">
+          <li><span aria-hidden="true">1</span>A coach reads your message and gets back to you.</li>
+          <li><span aria-hidden="true">2</span>We chat about your goals and find a time that suits.</li>
+          <li><span aria-hidden="true">3</span>You come in, meet the crew and try a session. No pressure, no contracts.</li>
+        </ol>
+        <div class="ty-actions">
+          <a class="ty-btn ty-btn--primary" href="tel:+61452519877">Call 0452 519 877</a>
+          <a class="ty-btn ty-btn--ghost" href="/#schedule">See the timetable</a>
+          <a class="ty-btn ty-btn--ghost" href="/">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <SiteFooter />
+</Layout>

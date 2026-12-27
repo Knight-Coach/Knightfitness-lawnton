@@ -1,0 +1,18 @@
+    :root { --accent: #E31E24; }
+    body { padding: 0; margin: 0; }
+    @media (min-width: 641px) { .section { padding: 5rem 0; } }
+    /* Red CTA button (base .program-cta is dark-on-dark inside the CTA card) */
+    .programs-cta-card .program-cta { background: var(--kf-red); }
+    .programs-cta-card .program-cta:hover { background: var(--kf-red-dark); }
+    /* SVG value icons in red tiles (replacing emoji) */
+    .about-value-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: rgba(227, 30, 36, 0.12); color: var(--kf-red);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.85rem; font-size: 0;
+    }
+    .about-story-text p { margin-bottom: 1rem; font-size: 1.02rem; line-height: 1.65; color: var(--kf-gray-dark); }
+    .about-story-text p strong { color: var(--kf-black); }
+    .about-story-photo { border-radius: 1rem; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+    .about-story-photo img { width: 100%; display: block; }
+  

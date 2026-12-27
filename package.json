@@ -1,19 +1,71 @@
 {
   "name": "knightfitness-lawnton",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Knight Fitness Lawnton website — Astro 7 + Tailwind CSS v4 (AstroWind), static output deployed on Vercel.",
+  "type": "module",
   "private": true,
-  "description": "Knight Fitness Lawnton static site (dist/). `npm test` runs the board tests and checks the prerendered homepage. `npm run build:home` rebuilds that page after editing AppContentV5.jsx. Vercel serves dist/ as static files; it does not need a build command.",
-  "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\"",
-    "serve": "npx --yes serve dist",
-    "build:home": "node scripts/prerender-home.mjs"
-  },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
+    "check:astro": "astro check",
+    "check:eslint": "eslint .",
+    "check:prettier": "prettier --check .",
+    "fix": "npm run fix:eslint && npm run fix:prettier",
+    "fix:eslint": "eslint --fix .",
+    "fix:prettier": "prettier -w .",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:static": "node --test tests/static.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "serve": "node scripts/serve-dist.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.3.1",
+    "lodash.merge": "^4.6.2"
   },
   "devDependencies": {
-    "esbuild": "^0.25.11",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@astrojs/check": "^0.9.10",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/lodash.merge": "^4.6.9",
+    "@typescript-eslint/eslint-plugin": "^8.66.0",
+    "@typescript-eslint/parser": "^8.66.0",
+    "astro-compress": "^2.4.3",
+    "astro-eslint-parser": "^3.0.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^10.8.1",
+    "eslint-plugin-astro": "^3.1.0",
+    "globals": "^17.9.0",
+    "js-yaml": "^4.3.2",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.66.0"
+  },
+  "overrides": {
+    "yaml": ">=2.8.3",
+    "astro-compress": {
+      "sharp": "^0.35.3",
+      "svgo": "^4.1.0"
+    },
+    "postcss": {
+      "nanoid": "^3.3.18"
+    },
+    "deepmerge-ts": ">=8.0.2",
+    "fast-uri": "^3.1.6"
   }
 }

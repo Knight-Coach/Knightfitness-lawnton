@@ -1,0 +1,47 @@
+---
+// Young Knights has its own site: this route only forwards visitors there
+// (meta refresh + JS redirect, with a plain link as the accessible fallback).
+import '~/styles/program.css';
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <script is:inline src="/assets/kf-tracking.js?v=2" async></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Young Knights — Knight Fitness Lawnton</title>
+    <meta name="description" content="Young Knights has its own home: youngknights.com.au." />
+    <meta http-equiv="refresh" content="0; url=https://www.youngknights.com.au" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://www.youngknights.com.au" />
+    <meta name="theme-color" content="#1A1A1A" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>window.location.replace('https://www.youngknights.com.au');</script>
+  </head>
+  <body>
+    <main id="main">
+      <section class="pp-section" style="text-align:center; padding-top:8rem;">
+        <div class="pp-eyebrow">Youth Program</div>
+        <h1 class="pp-redirect-title">YOUNG KNIGHTS HAS ITS OWN HOME.</h1>
+        <p style="color:var(--kf-gray-dark);">
+          Redirecting you now — or head straight to <a href="https://www.youngknights.com.au" style="color:var(--kf-red-text); font-weight:700;"
+            >youngknights.com.au</a
+          >.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  /* The original used an <h2> styled by .pp-section h2; as the page's only heading it is now the <h1>. */
+  .pp-redirect-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    margin: 0.5rem 0 1rem;
+  }
+</style>

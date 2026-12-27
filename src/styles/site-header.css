@@ -1,0 +1,104 @@
+/* Shared site header: desktop "Programs" dropdown, mobile drawer sub-links (from the live homepage) and the open-drawer state. */
+/* Desktop Programs dropdown */
+.nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+.nav-dropdown-trigger { display: inline-flex !important; align-items: center; gap: 0.32rem; }
+.nav-chevron { transition: transform 0.2s ease; margin-top: 1px; }
+.nav-dropdown:hover .nav-chevron,
+.nav-dropdown:focus-within .nav-chevron { transform: rotate(180deg); }
+/* invisible hover bridge so the menu doesn't close in the gap */
+.nav-dropdown::after { content: ""; position: absolute; top: 100%; left: -0.75rem; right: -0.75rem; height: 18px; }
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 212px;
+  background: #fff;
+  border-radius: 0.7rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 120;
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 2px;
+}
+.nav-dropdown-menu a {
+  color: var(--kf-black) !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.62rem 0.85rem;
+  border-radius: 0.45rem;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav-dropdown-menu a:hover { background: var(--kf-gray); color: var(--kf-red) !important; }
+.nav-dropdown-all {
+  margin-top: 0.25rem;
+  padding-top: 0.7rem !important;
+  border-top: 1px solid #eee;
+  border-radius: 0 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kf-red) !important;
+}
+.nav-dropdown-all:hover { background: transparent !important; }
+
+/* Mobile drawer program sub-links */
+.mobile-subnav { display: flex; flex-direction: column; margin: 0.1rem 0 0.35rem 0.4rem; }
+.mobile-subnav a {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  padding: 0.6rem 0 0.6rem 1rem !important;
+  border-bottom: none !important;
+  border-left: 2px solid rgba(255, 255, 255, 0.18);
+}
+.mobile-subnav a:hover { color: var(--kf-red) !important; border-left-color: var(--kf-red); padding-left: 1.15rem !important; }
+
+
+/* Open drawer: lift the bar above the drawer so the toggle (now a white X) stays
+   reachable as the close button; the rest of the bar lets clicks through to the backdrop. */
+.nav-wrapper.nav-open {
+  z-index: 210; /* above every page's drawer (105, or 200 on /programs) */
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  pointer-events: none;
+}
+.nav-wrapper.nav-open .nav-logo { visibility: hidden; }
+.nav-wrapper.nav-open .nav-toggle { pointer-events: auto; }
+.nav-toggle[aria-expanded="true"] span { background: #fff !important; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+.nav-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #1a1a1a; border-radius: 6px; }
+
+/* The red "Contact us" pill keeps white text when the bar turns white on scroll
+   (the shared ".scrolled .nav-links a" rule made it #1a1a1a on red: 3.7:1). */
+.nav-wrapper .nav-links a.nav-cta,
+.nav-wrapper.scrolled .nav-links a.nav-cta { color: #fff; }
