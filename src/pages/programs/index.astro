@@ -1,0 +1,221 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import SiteHeader from '~/components/kf/SiteHeader.astro';
+import SiteFooter from '~/components/kf/SiteFooter.astro';
+import '~/styles/pages/programs-index.css';
+
+const metadata = {
+  "title": "Programs — Knight Fitness Lawnton",
+  "description": "Bootcamp, Men's Club, Women's Club, and Young Knights — coach-led programs built for real Lawnton locals at every stage of the journey."
+};
+---
+
+<Layout metadata={metadata} enquiry={{"program":null,"launcher":true}}>
+  <script slot="head" type="application/ld+json" is:inline>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HealthClub",
+   "@id": "https://www.knightfitness-lawnton.com.au/",
+   "name": "Knight Fitness Lawnton",
+   "url": "https://www.knightfitness-lawnton.com.au/",
+   "image": "https://www.knightfitness-lawnton.com.au/og-image.jpg",
+   "logo": "https://www.knightfitness-lawnton.com.au/assets/lov/logo-dark.webp",
+   "telephone": "+61452519877",
+   "email": "info@knightfitness.com.au",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "664 Gympie Road",
+    "addressLocality": "Lawnton",
+    "addressRegion": "QLD",
+    "postalCode": "4501",
+    "addressCountry": "AU"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -27.280437,
+    "longitude": 152.977289
+   },
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=Knight+Fitness+Lawnton+664+Gympie+Road",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "opens": "04:50",
+     "closes": "19:15"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Friday",
+     "opens": "04:50",
+     "closes": "18:25"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Saturday",
+     "opens": "05:30",
+     "closes": "10:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Sunday",
+     "opens": "07:00",
+     "closes": "07:45"
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "@id": "https://www.knightfitness-lawnton.com.au/programs#webpage",
+   "url": "https://www.knightfitness-lawnton.com.au/programs",
+   "name": "Programs | Knight Fitness Lawnton",
+   "description": "Bootcamp, Men's Club, Women's Club and Young Knights at Knight Fitness Lawnton.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.knightfitness-lawnton.com.au/#website",
+    "url": "https://www.knightfitness-lawnton.com.au/",
+    "name": "Knight Fitness Lawnton"
+   },
+   "about": {
+    "@id": "https://www.knightfitness-lawnton.com.au/"
+   },
+   "inLanguage": "en-AU"
+  }
+ ]
+}
+  </script>
+
+  <SiteHeader />
+
+
+  <main id="main">
+  <!-- HERO -->
+  <header class="programs-hero">
+    <div class="container">
+      <div class="programs-hero-inner">
+        <div class="programs-hero-eyebrow">What We Offer</div>
+        <h1 class="programs-hero-title">FIND YOUR <span class="programs-hero-accent">PROGRAM</span></h1>
+        <p class="programs-hero-sub">Four programs built for real locals at every stage of the journey. Not sure which is right for you? Get in touch and we'll help you figure it out.</p>
+        <a class="program-cta program-cta--ghost" href="/contact" data-kf-open>Contact us <span>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROGRAM LIST -->
+  <section class="section programs-list-section">
+    <div class="container">
+      <div class="programs-list">
+
+        <!-- BOOTCAMP -->
+        <article class="program-row">
+          <div class="program-row-image">
+            <span class="program-row-badge">Most Popular</span>
+            <img src="/assets/programs/bootcamp.webp" alt="Bootcamp at Knight Fitness Lawnton" loading="lazy" width="1600" height="1170" decoding="async" srcset="/assets/programs/bootcamp-640.webp 640w, /assets/programs/bootcamp-1024.webp 1024w, /assets/programs/bootcamp.webp 1600w" sizes="(max-width: 900px) 92vw, 560px">
+          </div>
+          <div class="program-row-content">
+            <div class="program-row-subtitle">Team Training · Group Coaching</div>
+            <h2 class="program-row-title">BOOTCAMP</h2>
+            <p class="program-row-desc">High-energy group sessions that build strength, burn fat, and keep you accountable. Bootcamp delivers structure and energy in a supportive environment.</p>
+            <ul class="program-row-bullets">
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Multiple sessions daily — morning &amp; evening</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>All fitness levels welcome, fully scalable</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Expert coach leads every single session</li>
+            </ul>
+            <div class="program-row-actions">
+              <a class="program-cta program-cta--ghost" href="/programs/bootcamp">Learn more <span>→</span></a>
+              <a class="program-row-learn" href="/contact?program=bootcamp" data-kf-open="bootcamp">Book a free session</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MEN'S CLUB -->
+        <article class="program-row reverse">
+          <div class="program-row-image">
+            <span class="program-row-badge">★ Best Results</span>
+            <img src="/assets/programs/mens-club.webp" alt="Men's Club at Knight Fitness Lawnton" loading="lazy" width="1600" height="1055" decoding="async" srcset="/assets/programs/mens-club-640.webp 640w, /assets/programs/mens-club-1024.webp 1024w, /assets/programs/mens-club.webp 1600w" sizes="(max-width: 900px) 92vw, 560px">
+          </div>
+          <div class="program-row-content">
+            <div class="program-row-subtitle">Semi-Private Coaching</div>
+            <h2 class="program-row-title">MEN'S CLUB</h2>
+            <p class="program-row-desc">For men who want more than a gym. Men's Club gives you a clear plan, expert coaching, and a crew of blokes who hold each other accountable.</p>
+            <ul class="program-row-bullets">
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Small group sessions for real attention</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Fully personalised training program</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Weekly accountability check-ins</li>
+            </ul>
+            <div class="program-row-actions">
+              <a class="program-cta program-cta--ghost" href="/programs/mens">Learn more <span>→</span></a>
+              <a class="program-row-learn" href="/contact?program=mens-club" data-kf-open="mens-club">Book a free session</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- WOMEN'S CLUB -->
+        <article class="program-row">
+          <div class="program-row-image">
+            <span class="program-row-badge">★ Best Results</span>
+            <img src="/assets/programs/womens-club.webp" alt="Women's Club at Knight Fitness Lawnton" loading="lazy" width="1200" height="1117" decoding="async" srcset="/assets/programs/womens-club-640.webp 640w, /assets/programs/womens-club-1024.webp 1024w, /assets/programs/womens-club.webp 1200w" sizes="(max-width: 900px) 92vw, 560px">
+          </div>
+          <div class="program-row-content">
+            <div class="program-row-subtitle">Semi-Private Coaching</div>
+            <h2 class="program-row-title">WOMEN'S CLUB</h2>
+            <p class="program-row-desc">Build real strength and confidence in a supportive, welcoming space. Expert guidance in smaller groups tailored to your goals.</p>
+            <ul class="program-row-bullets">
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Women-only sessions — zero intimidation</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Small group sessions — you're never a number</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Program tailored to your body &amp; goals</li>
+            </ul>
+            <div class="program-row-actions">
+              <a class="program-cta program-cta--ghost" href="/programs/womens">Learn more <span>→</span></a>
+              <a class="program-row-learn" href="/contact?program=womens-club" data-kf-open="womens-club">Book a free session</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- YOUNG KNIGHTS -->
+        <article class="program-row reverse">
+          <div class="program-row-image">
+            <span class="program-row-badge">Ages 13–17</span>
+            <img src="/assets/programs/young-knights.webp" alt="Young Knights at Knight Fitness Lawnton" loading="lazy" width="1200" height="900" decoding="async" srcset="/assets/programs/young-knights-640.webp 640w, /assets/programs/young-knights-1024.webp 1024w, /assets/programs/young-knights.webp 1200w" sizes="(max-width: 900px) 92vw, 560px">
+          </div>
+          <div class="program-row-content">
+            <div class="program-row-subtitle">Teen Training Program</div>
+            <h2 class="program-row-title">YOUNG KNIGHTS</h2>
+            <p class="program-row-desc">Building physical strength, resilience, and confidence in teens through structured coaching that sets them up for success in life.</p>
+            <ul class="program-row-bullets">
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Structured, age-appropriate training</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Expert coaching focused on development</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Builds physical strength &amp; athletic foundations</li>
+              <li><span class="program-row-tick" aria-hidden="true">✓</span>Safe, supervised, and fun environment</li>
+            </ul>
+            <div class="program-row-actions">
+              <a class="program-cta program-cta--ghost" href="https://www.youngknights.com.au" target="_blank" rel="noopener noreferrer">Learn more <span>→</span></a>
+              <a class="program-row-learn" href="/contact?program=young-knights" data-kf-open="young-knights">Contact us</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="section programs-cta-section">
+    <div class="container">
+      <div class="programs-cta-card">
+        <h2 class="section-title">NOT SURE WHICH PROGRAM IS RIGHT?</h2>
+        <p class="section-subtitle">Get in touch and a coach will help you figure it out — no pressure, no hard sell.</p>
+        <a href="/contact" data-kf-open class="program-cta">Contact us <span>→</span></a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <SiteFooter />
+</Layout>

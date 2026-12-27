@@ -1,10 +1,16 @@
-// Unit tests for the 5RM Board logic (dist/5rm/board-core.js). Run with `npm test`.
+// Unit tests for the 5RM Board logic (public/5rm/board-core.js). Run with `npm test`.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 
-const require = createRequire(import.meta.url);
-const K = require('../dist/5rm/board-core.js');
+// board-core.js is a classic UMD script (the browser loads it as a plain <script>). This
+// package is "type": "module", so require() would treat it as ESM; run it the way
+// CommonJS would instead, in this realm so deepStrictEqual sees the usual prototypes.
+const file = new URL('../public/5rm/board-core.js', import.meta.url);
+const mod = { exports: {} };
+vm.runInThisContext(`(function (module, exports) {${readFileSync(file, 'utf8')}\n})`, { filename: file.pathname }).call(mod.exports, mod, mod.exports);
+const K = mod.exports;
 
 const row = (name, sq, bp, dl, extra) => Object.assign(
   { name, club: 'mens', prog: 'g1', sq: { c: sq[0] ?? '', p: sq[1] ?? '' }, bp: { c: bp[0] ?? '', p: bp[1] ?? '' }, dl: { c: dl[0] ?? '', p: dl[1] ?? '' }, h: [] },

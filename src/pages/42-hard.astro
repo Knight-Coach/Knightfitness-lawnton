@@ -1,0 +1,507 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import '~/styles/pages/42-hard.css';
+
+const metadata = {
+  "title": "42 Hard | The Final Challenge of the Year | Knight Fitness Lawnton",
+  "description": "42 Hard — the members' challenge at Knight Fitness Lawnton. Six weeks from Mon 2 Nov to Sat 12 Dec 2026, $3,000 in cash prizes, weekly check-ins and before-and-after scans. Limited spots.",
+  "robots": "noindex, follow",
+  "ogTitle": "42 Hard — the final challenge of the year",
+  "ogDescription": "42 days. No days off. Walk into the Christmas party a different human. $3,000 in cash prizes. Starts Mon 2 Nov.",
+  "twitterDescription": "42 days. No days off. $3,000 in cash prizes. Starts Mon 2 Nov at Knight Fitness Lawnton.",
+  "themeColor": "#0a0e1a"
+};
+---
+
+<Layout metadata={metadata}>
+
+
+<script is:inline>document.documentElement.classList.add('js');</script>
+
+<a class="skip" href="#signup">Skip to registration</a>
+
+<header class="hdr">
+  <a href="/" aria-label="Knight Fitness Lawnton home">
+    <img src="/assets/lov/logo-light-360.webp" width="360" height="126" alt="Knight Fitness Lawnton" decoding="async">
+  </a>
+  <div class="hdr-right">
+    <span class="hdr-when">Starts Mon 2 Nov</span>
+    <a class="btn btn-red btn-sm" href="#signup">Claim your spot</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ghost42" aria-hidden="true">42</div>
+
+    <div class="shell hero-grid">
+      <div class="hero-anim">
+        <p class="kicker">The final challenge of the year</p>
+        <h1 class="wordmark">42<span>&nbsp;HARD</span></h1>
+
+        <dl class="daterail">
+          <div class="rail-start">
+            <dt>Starts</dt>
+            <dd>Mon 2 Nov</dd>
+          </div>
+          <div>
+            <dt>Finishes</dt>
+            <dd>Sat 12 Dec</dd>
+          </div>
+        </dl>
+
+        <p class="promise">42 days. No days off. Walk into the Christmas party as a different human.</p>
+
+        <p class="lede">Six weeks, finishing on the day of the <strong>Knight Fitness Christmas party</strong>. You already train here, and this is the six weeks where it actually shows. Weekly check-ins, a live scoreboard, and <strong>$3,000 in cash prizes</strong> on the line.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#signup">Sign me up</a>
+          <a class="btn btn-ghost" href="#prizes">See the prizes →</a>
+        </div>
+
+        <div class="countdown" id="countdown" hidden>
+          <p class="eyebrow">Kickoff in</p>
+          <p class="sr-only">The challenge starts at 6:00 AM on Monday 2 November 2026 and finishes on Saturday 12 December 2026.</p>
+          <div class="cd-grid" aria-hidden="true">
+            <div class="cd-cell"><div class="cd-num" data-cd="days">—</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-cell"><div class="cd-num" data-cd="hours">—</div><div class="cd-lbl">Hours</div></div>
+            <div class="cd-cell"><div class="cd-num" data-cd="mins">—</div><div class="cd-lbl">Mins</div></div>
+            <div class="cd-cell"><div class="cd-num" data-cd="secs">—</div><div class="cd-lbl">Secs</div></div>
+          </div>
+          <p class="cd-live"><span class="dot" aria-hidden="true"></span><span data-cd="live"></span></p>
+        </div>
+      </div>
+
+      <!-- Registration card -->
+      <div class="signup hero-anim-2" id="signup">
+        <div class="signup-head">
+          <p class="eyebrow">Registration</p>
+          <h2>Lock in your spot</h2>
+        </div>
+        <div class="signup-body">
+          <div class="prices">
+            <div class="price price-member">
+              <p class="eyebrow">Members</p>
+              <p class="price-amt">$350</p>
+              <p class="price-note">You already train here</p>
+            </div>
+            <div class="price price-guest">
+              <p class="eyebrow">Non-members</p>
+              <p class="price-amt">$700</p>
+              <p class="price-note">Bring a mate along</p>
+            </div>
+          </div>
+          <p><span class="save-flag">Members save $350</span></p>
+
+          <div class="ghl-wrap">
+            <iframe
+              src="https://api.leadconnectorhq.com/widget/form/0FAMUVKPH48B1AQR75Mu"
+              id="inline-0FAMUVKPH48B1AQR75Mu"
+              data-layout="&#123;'id':'INLINE'&#125;"
+              data-trigger-type="alwaysShow"
+              data-trigger-value=""
+              data-activation-type="alwaysActivated"
+              data-activation-value=""
+              data-deactivation-type="neverDeactivate"
+              data-deactivation-value=""
+              data-form-name="In House 6 Week Challenge Registration Form"
+              data-height="620"
+              data-layout-iframe-id="inline-0FAMUVKPH48B1AQR75Mu"
+              data-form-id="0FAMUVKPH48B1AQR75Mu"
+              title="42 Hard challenge registration form"
+              loading="eager"></iframe>
+            <p class="ghl-fallback">Form not loading?
+              <a href="https://api.leadconnectorhq.com/widget/form/0FAMUVKPH48B1AQR75Mu"
+                 target="_blank" rel="noopener">Open the registration form in a new tab</a>.</p>
+            <noscript>
+              <p class="ghl-fallback">The form needs JavaScript.
+                <a href="https://api.leadconnectorhq.com/widget/form/0FAMUVKPH48B1AQR75Mu"
+                   target="_blank" rel="noopener">Open the registration form in a new tab</a>
+                or call <a href="tel:+61452519877">0452 519 877</a>.</p>
+            </noscript>
+          </div>
+          <p class="ghl-fallback">We only use your details for your challenge registration. See our <a href="/privacy">privacy policy</a>.</p>
+
+          <div class="scarcity">
+            <div class="meter" role="img" aria-label="36 of 60 spots already taken">
+              <i id="meter-fill" style="width:60%"></i>
+            </div>
+            <p>
+              <span class="dot" aria-hidden="true"></span>
+              <span><strong><span data-spots="left">24</span> of <span data-spots="total">60</span> spots left.</strong>
+              Registration closes <span data-close-date>Wednesday 28 October</span>, or when the spots are gone.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TICKER ============================ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>★ Final challenge of the year</span>
+      <span>★ 42 days</span>
+      <span>★ No days off</span>
+      <span>★ $3,000 in cash prizes</span>
+      <span>★ Exclusive challenge shirt</span>
+      <span>★ Starts Mon 2 Nov</span>
+      <span>★ Limited spots</span>
+      <span>★ Final challenge of the year</span>
+      <span>★ 42 days</span>
+      <span>★ No days off</span>
+      <span>★ $3,000 in cash prizes</span>
+      <span>★ Exclusive challenge shirt</span>
+      <span>★ Starts Mon 2 Nov</span>
+      <span>★ Limited spots</span>
+    </div>
+  </div>
+
+  <!-- ============================ FACTS ============================ -->
+  <section class="facts" aria-label="Challenge at a glance">
+    <div class="shell facts-grid">
+      <div class="fact"><p class="eyebrow">Starts</p><b>Mon 2 Nov</b><small>6:00 AM kickoff session</small></div>
+      <div class="fact"><p class="eyebrow">Finishes</p><b>Sat 12 Dec</b><small>Final scans in the morning</small></div>
+      <div class="fact"><p class="eyebrow">Length</p><b>6 weeks</b><small>42 days, no days off</small></div>
+      <div class="fact"><p class="eyebrow">Finale</p><b>Christmas party</b><small>Winners announced on the night</small></div>
+    </div>
+  </section>
+
+  <!-- ============================ PRIZES ============================ -->
+  <section class="sec sec-dark" id="prizes" style="background-image:radial-gradient(820px 420px at 12% -10%, hsl(356 73% 51% / 0.2), transparent 70%)">
+    <div class="shell" style="position:relative">
+      <div class="sec-head reveal">
+        <p class="eyebrow eyebrow-gold">Prizes</p>
+        <h2 class="sec-title"><span style="color:var(--red-soft)">$3,000</span> in cash for the best transformations</h2>
+        <p class="lede sec-intro">First and second place, male and female. Judged on before-and-after scans, photos and the effort you put in across all 42 days, not on who was already the fittest in the room. Winners announced live at the Christmas party.</p>
+      </div>
+
+      <div class="prizes-grid">
+        <article class="prize reveal">
+          <div class="prize-top"><span class="prize-amt">$1,000</span></div>
+          <p class="eyebrow">1st — male</p>
+          <h3>Best male transformation</h3>
+          <p>Biggest overall change across scans, photos and coach scoring.</p>
+        </article>
+        <article class="prize reveal">
+          <div class="prize-top"><span class="prize-amt">$1,000</span></div>
+          <p class="eyebrow">1st — female</p>
+          <h3>Best female transformation</h3>
+          <p>Judged on the change you made, not where you started.</p>
+        </article>
+        <article class="prize reveal">
+          <div class="prize-top"><span class="prize-amt">$500</span></div>
+          <p class="eyebrow">2nd — male</p>
+          <h3>Runner up</h3>
+          <p>Second biggest transformation on the men's side.</p>
+        </article>
+        <article class="prize reveal">
+          <div class="prize-top"><span class="prize-amt">$500</span></div>
+          <p class="eyebrow">2nd — female</p>
+          <h3>Runner up</h3>
+          <p>Second biggest transformation on the women's side.</p>
+        </article>
+      </div>
+
+      <div class="prize-foot reveal">
+        <p><strong>Everyone who signs up</strong> gets the exclusive 42 Hard challenge shirt. Finish all 42 days and your before-and-after goes on the wall at the gym.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COACHES ============================ -->
+  <section class="sec sec-paper">
+    <div class="shell coach-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="color:hsl(356 73% 45%)">Your coaches</p>
+        <h2 class="sec-title">The team in your corner</h2>
+        <p class="lede sec-intro">The same coaches you already train with. They run the sessions, do your scans, and check in on you every week for all 42 days. You won't be doing this on your own.</p>
+        <p style="margin-top:26px"><a class="btn btn-red" href="#signup">Sign me up</a></p>
+      </div>
+      <div class="coach-img reveal">
+        <img src="/assets/42-hard/coaches.webp" width="900" height="860" loading="lazy" decoding="async" alt="The four Knight Fitness Lawnton coaches in the gym, in black and red club polos" srcset="/assets/42-hard/coaches-640.webp 640w, /assets/42-hard/coaches.webp 900w" sizes="(max-width: 700px) 100vw, 50vw">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FINAL CTA ============================ -->
+  <section class="finale">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ghost42" aria-hidden="true">42</div>
+    <div class="finale-in">
+      <h2>Six weeks from now you've either done it, or you're explaining why you didn't.</h2>
+      <p>Registration closes <span data-close-date>Wednesday 28 October</span>, or when the spots are gone. Kickoff is Monday 2 November, 6:00 AM.</p>
+      <p style="margin-top:32px"><a class="btn btn-white btn-lg" href="#signup">Sign up for 42 Hard</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="shell ftr-in">
+    <img src="/assets/lov/logo-light-360.webp" width="360" height="126" alt="Knight Fitness Lawnton" decoding="async" loading="lazy">
+    <div class="ftr-meta">
+      <p>664 Gympie Road, Lawnton QLD 4501 · <a href="tel:+61452519877">0452 519 877</a></p>
+      <p style="margin-top:4px">42 Hard · 2 Nov – 12 Dec 2026 · Knight Fitness Lawnton</p>
+      <p style="margin-top:4px"><a href="/privacy">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <div class="dock-txt">
+    <b>42 Hard · $350 members</b>
+    <span>Starts Mon 2 Nov</span>
+  </div>
+  <a class="btn btn-red btn-sm" href="#signup">Sign up</a>
+</div>
+
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "42 Hard — Knight Fitness Lawnton 6 Week Challenge",
+  "description": "A six-week members' fitness challenge at Knight Fitness Lawnton. A short daily checklist across training, nutrition and check-ins, before-and-after body scans, weekly coaching check-ins and $3,000 in cash prizes for the best transformations.",
+  "startDate": "2026-11-02T06:00:00+10:00",
+  "endDate": "2026-12-12T23:59:00+10:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "image": "https://www.knightfitness-lawnton.com.au/assets/42-hard/og-42-hard.jpg",
+  "url": "https://www.knightfitness-lawnton.com.au/42-hard",
+  "location": {
+    "@type": "Place",
+    "name": "Knight Fitness Lawnton",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "664 Gympie Road",
+      "addressLocality": "Lawnton",
+      "addressRegion": "QLD",
+      "postalCode": "4501",
+      "addressCountry": "AU"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Knight Fitness Lawnton",
+    "url": "https://www.knightfitness-lawnton.com.au/",
+    "telephone": "+61452519877"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Member entry",
+      "price": "350",
+      "priceCurrency": "AUD",
+      "availability": "https://schema.org/LimitedAvailability",
+      "url": "https://www.knightfitness-lawnton.com.au/42-hard#signup",
+      "validThrough": "2026-10-28T23:59:00+10:00"
+    },
+    {
+      "@type": "Offer",
+      "name": "Non-member entry",
+      "price": "700",
+      "priceCurrency": "AUD",
+      "availability": "https://schema.org/LimitedAvailability",
+      "url": "https://www.knightfitness-lawnton.com.au/42-hard#signup",
+      "validThrough": "2026-10-28T23:59:00+10:00"
+    }
+  ]
+}
+</script>
+
+<script is:inline src="https://link.msgsndr.com/js/form_embed.js" async></script>
+<script is:inline>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     42 HARD — page config.  Everything Mark needs to change each intake
+     lives in this one object; nothing below it needs touching.
+     ---------------------------------------------------------------------
+     startISO / endISO  Brisbane is AEST (UTC+10) year round — no DST —
+                        so keep the +10:00 offset on these timestamps.
+     totalDays          The branded length of the challenge. Note that
+                        2 Nov – 12 Dec inclusive is 41 calendar days; if
+                        you want a literal 42, push endISO to Sun 13 Dec.
+     spotsLeft/Total    Drives the "x of y spots left" line, the progress
+                        meter and the sticky bar. Update as they sell.
+     closeDate          Plain-English registration close date.
+     ===================================================================== */
+  var CONFIG = {
+    startISO:   '2026-11-02T06:00:00+10:00',
+    endISO:     '2026-12-12T23:59:00+10:00',
+    totalDays:  42,
+    spotsLeft:  24,
+    spotsTotal: 60,
+    closeDate:  'Wednesday 28 October'
+  };
+
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- Scarcity numbers ---------- */
+  var left  = Math.max(0, CONFIG.spotsLeft);
+  var total = Math.max(1, CONFIG.spotsTotal);
+  var taken = Math.max(0, total - left);
+
+  $$('[data-spots="left"]').forEach(function (el) { el.textContent = String(left); });
+  $$('[data-spots="total"]').forEach(function (el) { el.textContent = String(total); });
+  $$('[data-close-date]').forEach(function (el) { el.textContent = CONFIG.closeDate; });
+
+  var fill = $('#meter-fill');
+  if (fill) {
+    fill.style.width = Math.round((taken / total) * 100) + '%';
+    var meter = fill.parentNode;
+    if (meter) meter.setAttribute('aria-label', taken + ' of ' + total + ' spots already taken');
+  }
+
+  /* ---------- Countdown ---------- */
+  var cd = $('#countdown');
+  if (cd) {
+    var start = Date.parse(CONFIG.startISO);
+    var end   = Date.parse(CONFIG.endISO);
+
+    if (!isNaN(start) && !isNaN(end)) {
+      cd.hidden = false;
+
+      var cells = {
+        days:  $('[data-cd="days"]', cd),
+        hours: $('[data-cd="hours"]', cd),
+        mins:  $('[data-cd="mins"]', cd),
+        secs:  $('[data-cd="secs"]', cd)
+      };
+      var liveEl = $('[data-cd="live"]', cd);
+      var eyebrow = $('.eyebrow', cd);
+      var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+      var timer;
+
+      var tick = function () {
+        var now = Date.now();
+
+        if (now >= start) {
+          cd.classList.add('is-live');
+          if (eyebrow) eyebrow.textContent = now > end ? 'That’s a wrap' : 'Underway';
+          if (liveEl) {
+            if (now > end) {
+              liveEl.textContent = '42 Hard is done for 2026 — winners announced at the Christmas party.';
+            } else {
+              var day = Math.min(
+                CONFIG.totalDays,
+                Math.floor((now - start) / 86400000) + 1
+              );
+              liveEl.textContent = 'Day ' + day + ' of ' + CONFIG.totalDays + ' — the challenge is underway.';
+            }
+          }
+          if (timer) { clearInterval(timer); timer = null; }
+          return;
+        }
+
+        var diff = start - now;
+        if (cells.days)  cells.days.textContent  = String(Math.floor(diff / 86400000));
+        if (cells.hours) cells.hours.textContent = pad(Math.floor(diff / 3600000) % 24);
+        if (cells.mins)  cells.mins.textContent  = pad(Math.floor(diff / 60000) % 60);
+        if (cells.secs)  cells.secs.textContent  = pad(Math.floor(diff / 1000) % 60);
+      };
+
+      tick();
+      if (!cd.classList.contains('is-live')) timer = setInterval(tick, 1000);
+
+      // Don't burn cycles while the tab is hidden.
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (timer) { clearInterval(timer); timer = null; }
+        } else if (!timer && !cd.classList.contains('is-live')) {
+          tick();
+          if (!cd.classList.contains('is-live')) timer = setInterval(tick, 1000);
+        }
+      });
+    }
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  var reveals = $$('.reveal');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    reveals.forEach(function (el) {
+      // Stagger siblings so grids cascade instead of popping as one block.
+      // Count back through the run of .reveal siblings this element sits in,
+      // so each group restarts at zero instead of inheriting a page-wide index.
+      var step = 0;
+      var prev = el.previousElementSibling;
+      while (prev && prev.classList.contains('reveal') && step < 4) {
+        step++;
+        prev = prev.previousElementSibling;
+      }
+      if (step) el.style.transitionDelay = step * 70 + 'ms';
+      io.observe(el);
+    });
+  }
+
+  /* ---------- GoHighLevel form: fade in + auto-height ---------- */
+  var ghl = $('.ghl-wrap iframe');
+  if (ghl) {
+    var reveal = function () { ghl.classList.add('is-loaded'); };
+    ghl.addEventListener('load', reveal);
+    // Iframes have no .complete, and a blocked or slow frame may never fire load.
+    // Show it regardless rather than leave an invisible form on the page.
+    setTimeout(reveal, 3000);
+
+    window.addEventListener('message', function (e) {
+      // Only trust height messages from the form's own origin.
+      if (!/^https:\/\/([a-z0-9-]+\.)*leadconnectorhq\.com$/.test(e.origin)) return;
+      var d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+      var h = d && typeof d === 'object' && (d.height || (d.payload && d.payload.height));
+      if (h && Number(h) > 200 && Number(h) < 4000) {
+        ghl.style.height = Number(h) + 'px';
+        reveal();
+      }
+    });
+  }
+
+  /* ---------- Sticky mobile CTA ---------- */
+  var dock = $('#dock');
+  var signup = $('#signup');
+  if (dock && signup && 'IntersectionObserver' in window) {
+    // Show the dock once the registration card has scrolled out of view,
+    // and get out of the way again whenever it's back on screen.
+    var dockIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        dock.classList.toggle('is-up', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      });
+    }, { threshold: 0 });
+    dockIo.observe(signup);
+  }
+
+  /* ---------- Smooth in-page links (respects reduced motion) ---------- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.getElementById(id.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      // Keep keyboard focus with the visual jump.
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+})();
+</script>
+</Layout>

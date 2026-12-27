@@ -1,0 +1,15 @@
+---
+import { PHONE, PHONE_HREF, EMAIL } from '~/navigation';
+---
+
+<footer class="kf-foot">
+  <div class="kf-foot-inner">
+    <p>© 2026 Knight Fitness Lawnton · 664 Gympie Road, Lawnton QLD 4501</p>
+    <ul aria-label="Contact and site links">
+      <li><a href={PHONE_HREF}>{PHONE}</a></li>
+      <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="/privacy">Privacy policy</a></li>
+    </ul>
+  </div>
+</footer>

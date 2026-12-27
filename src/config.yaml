@@ -1,0 +1,38 @@
+site:
+  name: Knight Fitness Lawnton
+  site: 'https://www.knightfitness-lawnton.com.au'
+  base: '/'
+  trailingSlash: false
+
+# Default SEO metadata (each page sets its own title and description)
+metadata:
+  title:
+    default: Knight Fitness Lawnton | Stronger Every Session. Together.
+    template: '%s'
+  description: "Coaching gym in Lawnton, North Brisbane. Bootcamp, Men's Club & Women's Club — real coaching, real accountability, real results. Rated 5.0 by 350+ locals."
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Knight Fitness Lawnton
+    images:
+      - url: '/og-image.jpg'
+        width: 1200
+        height: 630
+    type: website
+
+i18n:
+  language: en-AU
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null # GA4 (G-LPDJZ1128B) + Meta Pixel are loaded by /assets/kf-tracking.js on every page
+
+ui:
+  theme: 'light:only'

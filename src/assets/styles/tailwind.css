@@ -1,0 +1,46 @@
+/*
+ * Tailwind CSS v4 — theme + utilities only.
+ * No preflight: every page ships the Knight Fitness stylesheets migrated from the
+ * live site (src/styles/*.css), which carry their own reset, typography and layout.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/*
+ * Only scan the new Astro components and layouts. The page markup migrated from the
+ * live site uses its own class names (.container, .visible, .hidden, .collapse …),
+ * which must never pick up Tailwind utilities of the same name.
+ */
+@source '../../components';
+@source '../../layouts';
+
+@theme {
+  --color-kf-red: #e31e24;
+  --color-kf-red-text: #b91c1c;
+  --color-kf-red-dark: #991b1b;
+  --color-kf-black: #1a1a1a;
+  --color-kf-gray: #f5f5f5;
+  --font-heading: 'Bebas Neue', 'Anton', Impact, sans-serif;
+  --font-sans: 'Lato', system-ui, sans-serif;
+}
+
+/* Skip link: hidden until focused (WCAG 2.4.1). */
+.kf-skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1a1a1a;
+  font: 700 0.95rem/1.2 'Lato', system-ui, sans-serif;
+  text-decoration: underline;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.kf-skip:focus {
+  top: 0.75rem;
+  outline: 3px solid #b91c1c;
+  outline-offset: 2px;
+}

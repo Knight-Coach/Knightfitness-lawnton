@@ -1,0 +1,179 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import SiteHeader from '~/components/kf/SiteHeader.astro';
+import SiteFooter from '~/components/kf/SiteFooter.astro';
+import '~/styles/lovable-home.css';
+import '~/styles/pages/about.css';
+
+const metadata = {
+  "title": "About & Coaches — Knight Fitness Lawnton",
+  "description": "Meet the coaching team at Knight Fitness Lawnton — qualified, accredited trainers who genuinely care. Our story, values and how we coach."
+};
+---
+
+<Layout metadata={metadata} enquiry={{"program":null,"launcher":true}}>
+  <script slot="head" type="application/ld+json" is:inline>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HealthClub",
+   "@id": "https://www.knightfitness-lawnton.com.au/",
+   "name": "Knight Fitness Lawnton",
+   "url": "https://www.knightfitness-lawnton.com.au/",
+   "image": "https://www.knightfitness-lawnton.com.au/og-image.jpg",
+   "logo": "https://www.knightfitness-lawnton.com.au/assets/lov/logo-dark.webp",
+   "telephone": "+61452519877",
+   "email": "info@knightfitness.com.au",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "664 Gympie Road",
+    "addressLocality": "Lawnton",
+    "addressRegion": "QLD",
+    "postalCode": "4501",
+    "addressCountry": "AU"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -27.280437,
+    "longitude": 152.977289
+   },
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=Knight+Fitness+Lawnton+664+Gympie+Road",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "opens": "04:50",
+     "closes": "19:15"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Friday",
+     "opens": "04:50",
+     "closes": "18:25"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Saturday",
+     "opens": "05:30",
+     "closes": "10:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Sunday",
+     "opens": "07:00",
+     "closes": "07:45"
+    }
+   ]
+  },
+  {
+   "@type": "AboutPage",
+   "@id": "https://www.knightfitness-lawnton.com.au/about#webpage",
+   "url": "https://www.knightfitness-lawnton.com.au/about",
+   "name": "About Knight Fitness Lawnton",
+   "description": "The story behind Knight Fitness Lawnton, a coaching gym at 664 Gympie Road, Lawnton.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.knightfitness-lawnton.com.au/#website",
+    "url": "https://www.knightfitness-lawnton.com.au/",
+    "name": "Knight Fitness Lawnton"
+   },
+   "about": {
+    "@id": "https://www.knightfitness-lawnton.com.au/"
+   },
+   "inLanguage": "en-AU"
+  }
+ ]
+}
+  </script>
+
+  <SiteHeader />
+
+
+  <main id="main">
+  <!-- HERO -->
+  <section class="programs-hero about-hero">
+    <div class="container">
+      <div class="programs-hero-inner">
+        <div class="section-eyebrow">Our Story · Lawnton, QLD</div>
+        <h1 class="programs-hero-title">BUILT FOR<br><span class="programs-hero-accent">REAL PEOPLE</span></h1>
+        <p class="programs-hero-sub">
+          Knight Fitness Lawnton exists because most gyms weren't built for people who actually
+          need support. No intimidation. No judgement. Just expert coaching in a community that
+          genuinely wants to see you succeed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section about-story-section">
+    <div class="container">
+      <div class="about-story-grid">
+        <div class="about-story-media">
+          <div class="about-story-photo">
+            <picture><source type="image/webp" srcset="/assets/lov/site/group-training-640.webp 640w, /assets/lov/site/group-training-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 540px"><img src="/assets/lov/site/group-training-1200.jpg" alt="Knight Fitness Lawnton group training" width="1200" height="900" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
+
+        <div class="about-story-text">
+          <div class="section-eyebrow">Our Story</div>
+          <h2 class="section-title">A DIFFERENT<br><span style="color: var(--kf-red);">KIND OF GYM</span></h2>
+          <p>Knight Fitness was built for people who want to get healthier, stronger, and more confident — but who've felt out of place, lost, or uninspired in traditional gyms.</p>
+          <p>Most gyms are built for people who already love training. <strong>Knight Fitness was built for everyone else.</strong> People who need guidance, accountability, and a place where they feel welcome from day one.</p>
+          <p>Everything here is built around coaching, structure, and community — because real results come from the right support, not just motivation.</p>
+          <p>Over 8 years and 2,000+ members later, that philosophy hasn't changed. It's just gotten better.</p>
+        </div>
+      </div>
+
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-num">2000+</div><div class="about-stat-label">Lives Changed</div></div>
+        <div class="about-stat"><div class="about-stat-num">9+</div><div class="about-stat-label">Years Coaching</div></div>
+        <div class="about-stat"><div class="about-stat-num">350+</div><div class="about-stat-label">Five-Star Reviews</div></div>
+        <div class="about-stat"><div class="about-stat-num">5</div><div class="about-stat-label">Programs Available</div></div>
+      </div>
+
+      <div class="about-values">
+        <div class="about-value-card">
+          <div class="about-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>No Judgement</h3>
+          <p>Whether you're starting again or for the first time, you'll feel welcome here.</p>
+        </div>
+        <div class="about-value-card">
+          <div class="about-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3>No Guesswork</h3>
+          <p>Every session is coached. You always know what you're doing and why.</p>
+        </div>
+        <div class="about-value-card">
+          <div class="about-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l-5-7-5 7"/><path d="M5 21h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2z"/></svg></div>
+          <h3>No Ego</h3>
+          <p>Everyday people getting healthier and stronger together. That's it.</p>
+        </div>
+        <div class="about-value-card">
+          <div class="about-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <h3>Real Results</h3>
+          <p>350+ five-star reviews from people whose lives genuinely changed here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section programs-cta-section">
+    <div class="container">
+      <div class="programs-cta-card">
+        <h2 class="section-title">COME SEE IT FOR YOURSELF</h2>
+        <p class="section-subtitle">Get in touch and meet the coaches and the crew — no pressure, no hard sell.</p>
+        <a href="/contact" class="program-cta" data-kf-open>Contact us <span>→</span></a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <SiteFooter />
+</Layout>
