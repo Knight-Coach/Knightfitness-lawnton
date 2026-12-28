@@ -128,6 +128,22 @@
     .pp-video-overlay:hover .pp-video-play { transform: scale(1.08); }
     .pp-video-pill { background: rgba(0,0,0,0.65); color: white; font-weight: 700; font-size: 0.85rem; padding: 0.45rem 0.95rem; border-radius: 999px; letter-spacing: 0.04em; }
     .pp-video.playing .pp-video-overlay { display: none; }
+    /* Featured member reel (vertical testimonial) */
+    .pp-story { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 2.75rem; align-items: center; max-width: 960px; margin: 2rem auto 0; text-align: left; }
+    .pp-video.pp-video--reel { aspect-ratio: 9 / 16; max-width: 360px; width: 100%; }
+    .pp-video.pp-video--reel video { object-fit: contain; }
+    .pp-story-kicker { color: var(--kf-red); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .pp-story-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.95; letter-spacing: 0.01em; margin: 0 0 1rem; }
+    .pp-story p { color: var(--kf-gray-dark); line-height: 1.65; margin: 0 0 0.9rem; }
+    .pp-story-quote { border-left: 4px solid var(--kf-red); padding: 0.2rem 0 0.2rem 1rem; margin: 1.2rem 0 1.4rem; font-weight: 700; font-size: 1.08rem; line-height: 1.45; }
+    .pp-story-quote span { display: block; margin-top: 0.4rem; font-weight: 600; font-size: 0.85rem; color: var(--kf-gray-dark); }
+    .pp-story-cta { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--kf-red); color: #fff; font-weight: 800; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 999px; letter-spacing: 0.02em; }
+    .pp-story-cta:hover { filter: brightness(1.08); }
+    @media (max-width: 760px) {
+      .pp-story { grid-template-columns: 1fr; gap: 1.6rem; text-align: center; }
+      .pp-video.pp-video--reel { margin: 0 auto; max-width: 340px; }
+      .pp-story-quote { text-align: left; }
+    }
     /* Crew banner photo */
     .pp-crew-banner { max-width: 1100px; margin: 2.25rem auto 0; border-radius: 1rem; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
     .pp-crew-banner img { width: 100%; display: block; }
@@ -304,6 +320,25 @@
     <div class="pp-eyebrow">Hear It From The Crew</div>
     <h2>REAL MEMBERS. REAL STORIES.</h2>
     <p style="color:var(--kf-gray-dark); max-width:700px;">Don't take our word for it — hear what training here has actually done for blokes like you.</p>
+    <div class="pp-story">
+      <div class="pp-video pp-video--reel">
+        <video poster="../assets/video/lance-mens-club-poster.jpg" preload="metadata" playsinline aria-label="Lance, Men's Club member for 8 years, shares his story">
+          <source src="../assets/video/lance-mens-club.mp4" type="video/mp4">
+        </video>
+        <button class="pp-video-overlay" aria-label="Play video: Lance's Men's Club story">
+          <span class="pp-video-play"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.55.83l10.4-6.86a1 1 0 0 0 0-1.66L9.55 4.31A1 1 0 0 0 8 5.14z"/></svg></span>
+          <span class="pp-video-pill">Watch Lance's story</span>
+        </button>
+      </div>
+      <div class="pp-story-copy">
+        <div class="pp-story-kicker">Member story · Lance · 8 years</div>
+        <h3 class="pp-story-title">8 YEARS IN.<br>STILL TURNING UP.</h3>
+        <p>Lance rocked in one day needing to change gears. The moment he walked in, he knew he was welcome — and he found the camaraderie you used to get from team sports.</p>
+        <p>Eight years on, it keeps him fit, sharp and feeling good about himself. In his words, his reaction to adversity would be less positive if he wasn't training.</p>
+        <div class="pp-story-quote">"Don't be nervous, don't be scared, just do it. The coaches won't break you at the beginning."<span>— Lance, Men's Club member</span></div>
+        <a class="pp-story-cta" href="#apply">Start your story <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
     <div class="pp-video-wrap">
       <div class="pp-video">
         <video poster="../assets/lov/mens/group-sm.jpg" preload="metadata" playsinline aria-label="Men's Club member story">
@@ -655,7 +690,7 @@
     (function () {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var staggerSel = '.pp-pillars,.pp-steps,.pp-checks,.pp-results,.pp-testimonials-grid,.pp-vidwall,.pp-others,.pp-stats-inner,.pp-nolist';
-      var blockSel = '.pp-eyebrow,.pp-section>h2,.pp-section-inner>h2,.pp-lead-sub,.pp-meta,.pp-explainer-title,.pp-explainer-video,.pp-feature-content,.pp-crew-banner,.pp-video-wrap,.pp-compare h2,.pp-compare-sub,.pp-compare-table,.pp-compare-cta,.pp-qualify-grid,.pp-tt-wrap,.pp-tt-note,.pp-noband h2,.pp-noband-sub,.pp-noband-img,.pp-faq,.pp-cta-form,.pp-midcta-inner,.pp-testimonials h2,.pp-testimonials-sub';
+      var blockSel = '.pp-story,.pp-eyebrow,.pp-section>h2,.pp-section-inner>h2,.pp-lead-sub,.pp-meta,.pp-explainer-title,.pp-explainer-video,.pp-feature-content,.pp-crew-banner,.pp-video-wrap,.pp-compare h2,.pp-compare-sub,.pp-compare-table,.pp-compare-cta,.pp-qualify-grid,.pp-tt-wrap,.pp-tt-note,.pp-noband h2,.pp-noband-sub,.pp-noband-img,.pp-faq,.pp-cta-form,.pp-midcta-inner,.pp-testimonials h2,.pp-testimonials-sub';
       var targets = [];
       document.querySelectorAll(staggerSel).forEach(function (el) { el.classList.add('reveal-stagger'); targets.push(el); });
       document.querySelectorAll(blockSel).forEach(function (el) { el.classList.add('reveal'); targets.push(el); });
