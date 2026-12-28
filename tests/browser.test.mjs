@@ -374,17 +374,26 @@ test('/programs/mens: the explainer and member-story videos play their local H.2
       assert.ok(a.w > 0 && a.h > 0);
       await explainer.evaluate((v) => v.pause());
 
-      // Member story: the page's own "Watch the story" overlay.
-      const wrap = page.locator('.pp-video').first();
-      await wrap.scrollIntoViewIfNeeded();
-      await wrap.locator('video').evaluate((v) => {
-        v.id = 'kf-test-story';
-        v.muted = true;
-      });
-      await wrap.locator('.pp-video-overlay').click();
-      const b = await playVideo(page, '#kf-test-story');
-      assert.equal(b.src, '/assets/lov/mens/video/mens-member-story-720.mp4');
-      assert.match(await wrap.getAttribute('class'), /playing/);
+      // Member stories: Lance's vertical reel, then the original story, each through the page's own overlay.
+      const stories = [
+        ['.pp-video--reel', 'kf-test-reel', '/assets/lov/mens/video/lance-member-story-720.mp4'],
+        ['.pp-video-wrap > .pp-video', 'kf-test-story', '/assets/lov/mens/video/mens-member-story-720.mp4'],
+      ];
+      for (const [sel, id, src] of stories) {
+        const wrap = page.locator(sel);
+        assert.equal(await wrap.count(), 1);
+        await wrap.scrollIntoViewIfNeeded();
+        await wrap.locator('video').evaluate((v, vid) => {
+          v.id = vid;
+          v.muted = true;
+        }, id);
+        await wrap.locator('.pp-video-overlay').click();
+        const b = await playVideo(page, '#' + id);
+        assert.equal(b.src, src);
+        assert.ok(b.w > 0 && b.h > 0);
+        assert.match(await wrap.getAttribute('class'), /playing/);
+        await wrap.locator('video').evaluate((v) => v.pause());
+      }
 
       // The hero background loop is the 480/720 pair.
       const hero = await page.$$eval('video[data-bg-loop] source', (s) => s.map((x) => new URL(x.src).pathname));
