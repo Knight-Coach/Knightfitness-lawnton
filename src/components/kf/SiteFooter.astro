@@ -11,5 +11,24 @@ import { PHONE, PHONE_HREF, EMAIL } from '~/navigation';
       <li><a href="/">Home</a></li>
       <li><a href="/privacy">Privacy policy</a></li>
     </ul>
+    <p class="kf-foot-sister">
+      Sister sites:
+      <a href="https://www.knightfitness-morayfield.com.au/" target="_blank" rel="noopener noreferrer">Knight Fitness Morayfield</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.youngknights.com.au/" target="_blank" rel="noopener noreferrer">Young Knights</a>
+    </p>
   </div>
 </footer>
+
+<style>
+  .kf-foot-sister {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.6rem;
+    margin-top: 0.5rem !important;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+</style>

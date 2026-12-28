@@ -1,5 +1,5 @@
 ---
-import { programLinks, mainLinks } from '~/navigation';
+import { programLinks, mainLinks, PHONE, PHONE_HREF } from '~/navigation';
 import '~/styles/site-header.css';
 
 export interface Props {
@@ -13,6 +13,12 @@ export interface Props {
 
 const { contactHref = '/contact', logoHref = '/', priority = false } = Astro.props;
 const ext = (l: { external?: boolean }) => (l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
+// Thin red underline on the current page (Programs covers every /programs page).
+const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+const isActive = (href: string) => href === current;
+const programsActive = current === '/programs' || current.startsWith('/programs/');
+const aria = (on: boolean) => (on ? { 'aria-current': 'page' as const } : {});
 ---
 
 <nav class="nav-wrapper" id="main-nav" aria-label="Main">
@@ -32,41 +38,46 @@ const ext = (l: { external?: boolean }) => (l.external ? { target: '_blank', rel
     </a>
     <div class="nav-links">
       <div class="nav-dropdown">
-        <a href="/programs" class="nav-dropdown-trigger" aria-haspopup="true">
+        <a href="/programs" class:list={['nav-dropdown-trigger', { 'is-active': programsActive }]} aria-haspopup="true" {...aria(current === '/programs')}>
           Programs
           <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"
             ><path d="M6 9l6 6 6-6"></path></svg
           >
         </a>
         <div class="nav-dropdown-menu" role="menu">
-          {programLinks.map((l) => <a href={l.href} role="menuitem" {...ext(l)}>{l.text}</a>)}
+          {programLinks.map((l) => <a href={l.href} role="menuitem" {...ext(l)} {...aria(isActive(l.href))}>{l.text}</a>)}
           <a href="/programs" role="menuitem" class="nav-dropdown-all">All programs &rarr;</a>
         </div>
       </div>
-      {mainLinks.map((l) => <a href={l.href}>{l.text}</a>)}
+      {mainLinks.map((l) => <a href={l.href} class:list={{ 'is-active': isActive(l.href) }} {...aria(isActive(l.href))}>{l.text}</a>)}
+      <a class="nav-phone" href={PHONE_HREF}>{PHONE}</a>
       <a class="nav-cta" href={contactHref} data-kf-open="">Contact us</a>
     </div>
-    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-mobile-actions">
+      <a class="nav-cta nav-cta-mobile" href={contactHref} data-kf-open="">Contact us</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
 <div class="mobile-nav" id="mobile-nav" inert>
   <div class="mobile-nav-panel">
-    <a href="/programs">Programs</a>
+    <a href="/programs" {...aria(current === '/programs')}>Programs</a>
     <div class="mobile-subnav">
-      {programLinks.map((l) => <a href={l.href} {...ext(l)}>{l.text}</a>)}
+      {programLinks.map((l) => <a href={l.href} {...ext(l)} {...aria(isActive(l.href))}>{l.text}</a>)}
     </div>
-    {mainLinks.map((l) => <a href={l.href}>{l.text}</a>)}
+    {mainLinks.map((l) => <a href={l.href} {...aria(isActive(l.href))}>{l.text}</a>)}
+    <a class="mobile-nav-phone" href={PHONE_HREF}>Call {PHONE}</a>
     <a class="nav-cta" href={contactHref} data-kf-open="">Contact us</a>
   </div>
 </div>
 
 <script>
-  // Nav scroll state (transparent over the hero → solid, logo swap) + mobile drawer.
+  // The header is always solid charcoal with the light logo. The "scrolled" class is
+  // still set (it only adds a shadow) so page scripts that read it keep working.
   const nav = document.getElementById('main-nav');
-  const logo = document.getElementById('nav-logo-img') as HTMLImageElement | null;
   const toggle = nav?.querySelector<HTMLButtonElement>('.nav-toggle');
   const drawer = document.getElementById('mobile-nav');
 
@@ -77,7 +88,6 @@ const ext = (l: { external?: boolean }) => (l.external ? { target: '_blank', rel
       if (scrolled === last) return;
       last = scrolled;
       nav.classList.toggle('scrolled', scrolled);
-      if (logo) logo.src = scrolled ? '/assets/lov/logo-dark-360.webp' : '/assets/lov/logo-light-360.webp';
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
