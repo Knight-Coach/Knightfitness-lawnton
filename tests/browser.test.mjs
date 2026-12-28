@@ -294,49 +294,100 @@ test('skip link moves focus to the main content', async () => {
   }
 });
 
-test('homepage: FAQ accordion, reviews carousel and results pause work without React', async () => {
+test('homepage: charcoal hero, unobstructed photo and the simplified sections, without React', async () => {
   const { page, context, errors } = await open('/');
   try {
     const scripts = await page.evaluate(() => [...document.scripts].map((s) => s.src).filter(Boolean));
     assert.ok(!scripts.some((s) => /react|babel|home-app/i.test(s)), `homepage loads ${scripts.join(', ')}`);
 
-    const q0 = page.locator('#faq-q-0');
-    const q1 = page.locator('#faq-q-1');
-    await q0.scrollIntoViewIfNeeded();
-    await q0.click();
-    assert.equal(await q0.getAttribute('aria-expanded'), 'true');
-    assert.equal(await page.locator('#faq-a-0').getAttribute('aria-hidden'), null);
-    await page.waitForTimeout(400);
-    assert.ok((await page.locator('#faq-a-0').boundingBox()).height > 20, 'FAQ answer should expand');
-    await q1.click();
-    assert.equal(await q0.getAttribute('aria-expanded'), 'false', 'opening one FAQ closes the other');
-    assert.equal(await q1.getAttribute('aria-expanded'), 'true');
-    await q1.click();
-    assert.equal(await q1.getAttribute('aria-expanded'), 'false');
+    // Hero copy and calls to action.
+    const hero = page.locator('#top');
+    assert.equal((await hero.locator('h1').innerText()).replace(/\s+/g, ' ').trim(), 'Get fit, get strong, and actually enjoy turning up.');
+    assert.match(await hero.innerText(), /664 Gympie Road, Lawnton QLD/i);
+    assert.match(
+      (await hero.locator('.kh-hero-sub').innerText()).trim(),
+      /^Coach-led strength and conditioning in Lawnton for women, men and teens\. Come try a session and see how it feels\.$/
+    );
+    assert.equal(await hero.locator('[data-kh-hero-cta]').getAttribute('href'), '#contact');
+    assert.equal(await hero.locator('[data-kh-hero-link]').getAttribute('href'), '#schedule');
+    assert.equal(await hero.locator('a').count(), 2, 'the hero has one button and one text link');
+    const heroBg = await hero.evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.equal(heroBg, 'rgb(3, 7, 17)', 'hero background should be ink #030711');
 
-    const carousel = page.locator('.reviews-carousel');
-    await carousel.scrollIntoViewIfNeeded();
-    await carousel.locator('button[aria-label="Next review"]').click();
-    assert.match(await carousel.getAttribute('class'), /is-manual/);
-    assert.ok(await carousel.locator('.reviews-manual').isVisible(), 'manual track should show');
-    assert.match(await carousel.locator('[aria-live]').innerText(), /^Review 2 of \d+, from /);
-    await carousel.locator('.carousel-btn--toggle').click();
-    assert.doesNotMatch(await carousel.getAttribute('class'), /is-manual/);
+    // The photo is bright and nothing sits on top of it.
+    const photo = hero.locator('img');
+    assert.match(await photo.evaluate((img) => img.currentSrc), /\/assets\/lov\/bootcamp-group(-phone)?(-\d+)?\.webp$/);
+    const look = await photo.evaluate((img) => {
+      const r = img.getBoundingClientRect();
+      const cs = getComputedStyle(img);
+      const points = [[0.5, 0.5], [0.2, 0.3], [0.8, 0.3], [0.2, 0.8], [0.8, 0.8]].map(([x, y]) => document.elementFromPoint(r.left + r.width * x, r.top + r.height * y));
+      return { filter: cs.filter, opacity: cs.opacity, onTop: points.every((el) => el === img), w: r.width, h: r.height };
+    });
+    assert.ok(look.w > 400 && look.h > 300, `hero photo is too small: ${look.w}x${look.h}`);
+    assert.equal(look.filter, 'none', 'hero photo must not be darkened');
+    assert.equal(look.opacity, '1');
+    assert.ok(look.onTop, 'something overlaps the hero photo');
 
-    const results = page.locator('.results-marquee-wrap');
-    await results.locator('.carousel-btn--toggle').click();
-    assert.match(await results.getAttribute('class'), /is-paused/);
-    assert.equal(await results.locator('.carousel-btn--toggle').getAttribute('aria-pressed'), 'true');
+    // The old hero furniture and filler sections are gone.
+    for (const gone of ['.hero-rating', '.hero-bg', '.hero-overlay', '.trust-strip', '.hero-next', '.hero-cta-microcopy', '.stats-diagonal', '#why', '#faq', '#pricing', '.results-marquee-wrap', '.reviews-carousel', '.steps-grid', '.closer', '.compare-wrap']) {
+      assert.equal(await page.locator(gone).count(), 0, `${gone} should have been removed`);
+    }
+
+    // Programs: the four cards and their pages.
+    const programs = await page.$$eval('#programs .kh-program a', (as) => as.map((a) => a.getAttribute('href')));
+    assert.deepEqual(programs, ['/programs/womens', '/programs/mens', '/programs/bootcamp', 'https://www.youngknights.com.au']);
+
+    // Reviews: a handful of real ones, and the way to /reviews.
+    const reviews = await page.locator('#reviews .kh-review').count();
+    assert.ok(reviews >= 3 && reviews <= 6, `expected 3 to 6 reviews, found ${reviews}`);
+    assert.equal(await page.locator('#reviews a[href="/reviews"]').count(), 1);
+
+    // The timetable is on the page at #schedule, and the form and contact details at #contact.
+    const tt = (await page.locator('#schedule').innerText()).replace(/\s+/g, ' ');
+    for (const t of ['4:50 AM', '5:40 AM', '6:30 AM', '7:30 AM', 'Mon, Wed, Fri only', '9:30 AM', '4:00 PM', '4:50 PM', '5:40 PM', '6:30 PM', 'Mon–Thu only', '5:30 AM', '8:30 AM', '9:15 AM', '7:00 AM']) {
+      assert.ok(tt.includes(t), `timetable is missing ${t}`);
+    }
+    const contact = await page.locator('#contact').innerText();
+    for (const t of ['664 Gympie Road', 'Lawnton QLD 4501', '0452 519 877', 'info@knightfitness.com.au']) assert.ok(contact.includes(t), `#contact is missing ${t}`);
+    assert.equal(await page.locator('#contact iframe[data-kf-form]').count(), 1);
+
+    // The charcoal header keeps the light logo after scrolling.
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await page.waitForFunction(() => document.getElementById('main-nav').classList.contains('scrolled'));
+    const nav = await page.evaluate(() => ({
+      bg: getComputedStyle(document.getElementById('main-nav')).backgroundColor,
+      logo: document.getElementById('nav-logo-img').getAttribute('src'),
+    }));
+    assert.equal(nav.bg, 'rgb(3, 7, 17)', 'header should stay solid ink');
+    assert.match(nav.logo, /logo-light/, 'header should keep the light logo');
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }
 });
 
-test('homepage reviews start in manual mode for reduced-motion visitors', async () => {
-  const { page, context } = await open('/', VIEWPORTS.phone, { reducedMotion: 'reduce' });
+test('homepage @ 390x844: the hero CTA and "See the timetable" sit fully above the sticky bar on first view', async () => {
+  const { page, context } = await open('/', VIEWPORTS.phone);
   try {
-    assert.match(await page.locator('.reviews-carousel').getAttribute('class'), /is-manual/);
+    await page.waitForSelector('.sticky-cta');
+    await page.evaluate(() => document.fonts.ready);
+    const m = await page.evaluate(() => {
+      const bar = document.querySelector('.sticky-cta');
+      const box = (sel) => {
+        const el = document.querySelector(sel);
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        return { top: r.top, bottom: r.bottom, w: r.width, h: r.height, shown: cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0 };
+      };
+      return { scrollY, bar: box('.sticky-cta'), barHidden: bar.classList.contains('is-hidden'), cta: box('[data-kh-hero-cta]'), link: box('[data-kh-hero-link]') };
+    });
+    assert.equal(m.scrollY, 0);
+    assert.ok(m.bar.shown && !m.barHidden && m.bar.h > 0, 'the sticky bar should be showing on first view');
+    for (const [name, b] of [['hero CTA', m.cta], ['"See the timetable"', m.link]]) {
+      assert.ok(b.shown && b.w > 0 && b.h > 0, `${name} should be visible`);
+      assert.ok(b.top >= 0, `${name} starts above the viewport`);
+      assert.ok(b.bottom <= m.bar.top, `${name} (bottom ${b.bottom}) is under the sticky bar (top ${m.bar.top})`);
+    }
   } finally {
     await context.close();
   }

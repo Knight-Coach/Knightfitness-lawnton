@@ -1,22 +1,137 @@
-/* Shared site header: desktop "Programs" dropdown, mobile drawer sub-links (from the live homepage) and the open-drawer state. */
-/* Desktop Programs dropdown */
+/*
+ * Shared site header: the Knight Fitness "clean charcoal" header (as on Morayfield).
+ * Always solid ink (#030711) with the light logo, plain text links with a thin red
+ * underline on the current page, the phone number on wide screens and one rectangular
+ * red "Contact us" button. Every rule is scoped to #main-nav / #mobile-nav so it wins
+ * over the older nav rules still in lovable-home.css, program.css and programs-index.css,
+ * whatever order the bundles load in.
+ */
+:root {
+  --kf-ink: #030711;
+  --kf-ink-line: rgba(255, 255, 255, 0.1);
+  --kf-cta: #dc2626; /* white text on it: 4.8:1 */
+  --kf-cta-hover: #a61b26;
+  --kf-underline: #ef4444;
+}
+
+/* Bar */
+#main-nav.nav-wrapper,
+#main-nav.nav-wrapper.scrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 0;
+  background: var(--kf-ink);
+  color: #fff;
+  border-bottom: 1px solid var(--kf-ink-line);
+  backdrop-filter: none;
+  box-shadow: none;
+  transition: box-shadow 0.2s ease;
+}
+#main-nav.nav-wrapper.scrolled { box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.6); }
+#main-nav .nav-container {
+  max-width: 1280px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#main-nav .nav-logo { display: inline-flex; align-items: center; flex: none; border-radius: 4px; }
+#main-nav .nav-logo .logo,
+#main-nav .logo { display: block; height: 46px; width: auto; }
+
+/* Desktop links: crisp plain text, no pills */
+#main-nav .nav-links { display: flex; align-items: center; gap: 1.75rem; }
+#main-nav .nav-links > a,
+#main-nav .nav-links .nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-family: 'Lato', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #e5e7eb;
+  background: none;
+  border-radius: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  text-underline-offset: 8px;
+  transition: color 0.15s ease;
+}
+#main-nav .nav-links > a:hover,
+#main-nav .nav-links .nav-dropdown-trigger:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-decoration-thickness: 2px;
+}
+#main-nav .nav-links > a.is-active,
+#main-nav .nav-links .nav-dropdown-trigger.is-active {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--kf-underline);
+  text-decoration-thickness: 2px;
+}
+#main-nav .nav-links > a.nav-phone {
+  margin-left: 0.25rem;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one red button (header + drawer): rectangular, 6px corners */
+#main-nav a.nav-cta,
+#main-nav.scrolled a.nav-cta,
+#mobile-nav a.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  background: var(--kf-cta);
+  color: #fff !important;
+  border: 0;
+  border-radius: 6px;
+  font-family: 'Lato', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: none;
+  transition: background 0.15s ease;
+}
+#main-nav a.nav-cta:hover,
+#mobile-nav a.nav-cta:hover { background: var(--kf-cta-hover) !important; color: #fff !important; transform: none; text-decoration: none; }
+#main-nav a:focus-visible,
+#main-nav button:focus-visible,
+#mobile-nav a:focus-visible { outline: 3px solid #fca5a5; outline-offset: 3px; border-radius: 4px; }
+
+/* Desktop Programs dropdown: charcoal panel to match the bar */
 .nav-dropdown { position: relative; display: inline-flex; align-items: center; }
-.nav-dropdown-trigger { display: inline-flex !important; align-items: center; gap: 0.32rem; }
+#main-nav .nav-dropdown-trigger { gap: 0.32rem; cursor: pointer; }
 .nav-chevron { transition: transform 0.2s ease; margin-top: 1px; }
 .nav-dropdown:hover .nav-chevron,
 .nav-dropdown:focus-within .nav-chevron { transform: rotate(180deg); }
 /* invisible hover bridge so the menu doesn't close in the gap */
-.nav-dropdown::after { content: ""; position: absolute; top: 100%; left: -0.75rem; right: -0.75rem; height: 18px; }
-.nav-dropdown-menu {
+.nav-dropdown::after { content: ""; position: absolute; top: 100%; left: -0.75rem; right: -0.75rem; height: 22px; }
+#main-nav .nav-dropdown-menu {
   position: absolute;
-  top: calc(100% + 16px);
+  top: calc(100% + 18px);
   left: 50%;
   transform: translateX(-50%) translateY(6px);
-  min-width: 212px;
-  background: #fff;
-  border-radius: 0.7rem;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
-  padding: 0.45rem;
+  min-width: 220px;
+  background: var(--kf-ink);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  padding: 0.4rem;
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
@@ -26,79 +141,169 @@
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   z-index: 120;
 }
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu {
+#main-nav .nav-dropdown:hover .nav-dropdown-menu,
+#main-nav .nav-dropdown:focus-within .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
 }
-.nav-dropdown-menu::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  width: 12px;
-  height: 12px;
+#main-nav .nav-dropdown-menu::before { content: none; }
+#main-nav .nav-dropdown-menu a {
+  color: #f3f4f6 !important;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-decoration: none;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+#main-nav .nav-dropdown-menu a:hover { background: rgba(255, 255, 255, 0.08); color: #fff !important; }
+#main-nav .nav-dropdown-menu a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--kf-underline); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+#main-nav .nav-dropdown-menu a.nav-dropdown-all {
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fca5a5 !important; /* 9.9:1 on ink */
+}
+#main-nav .nav-dropdown-menu a.nav-dropdown-all:hover { background: transparent; color: #fff !important; }
+
+/* Phone + small screens */
+#main-nav .nav-mobile-actions { display: none; align-items: center; gap: 0.6rem; }
+#main-nav .nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 44px;
+  height: 44px;
+  padding: 13px 11px;
+  gap: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  z-index: 110;
+}
+#main-nav .nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
   background: #fff;
   border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
 }
-.nav-dropdown-menu a {
-  color: var(--kf-black) !important;
-  font-size: 0.9rem;
-  font-weight: 700;
-  padding: 0.62rem 0.85rem;
-  border-radius: 0.45rem;
-  white-space: nowrap;
-  position: relative;
-  z-index: 1;
-  transition: background 0.18s ease, color 0.18s ease;
-}
-.nav-dropdown-menu a:hover { background: var(--kf-gray); color: var(--kf-red) !important; }
-.nav-dropdown-all {
-  margin-top: 0.25rem;
-  padding-top: 0.7rem !important;
-  border-top: 1px solid #eee;
-  border-radius: 0 !important;
-  font-size: 0.78rem !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--kf-red) !important;
-}
-.nav-dropdown-all:hover { background: transparent !important; }
+#main-nav .nav-toggle[aria-expanded="true"] span { background: #fff !important; }
+#main-nav .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#main-nav .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+#main-nav .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* Mobile drawer program sub-links */
-.mobile-subnav { display: flex; flex-direction: column; margin: 0.1rem 0 0.35rem 0.4rem; }
-.mobile-subnav a {
+@media (max-width: 1180px) {
+  #main-nav .nav-links > a.nav-phone { display: none; }
+  #main-nav .nav-links { gap: 1.4rem; }
+}
+@media (max-width: 900px) {
+  #main-nav .nav-container { height: 64px; padding: 0 1rem; }
+  #main-nav .nav-logo .logo,
+  #main-nav .logo { height: 40px; }
+  #main-nav .nav-links { display: none !important; }
+  #main-nav .nav-mobile-actions { display: flex; }
+  #main-nav a.nav-cta-mobile { min-height: 44px; padding: 0.6rem 1rem; font-size: 0.9rem; }
+}
+@media (max-width: 340px) {
+  #main-nav a.nav-cta-mobile { display: none; }
+}
+
+/* Mobile drawer: charcoal panel, white text */
+#mobile-nav.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(3, 7, 17, 0.6);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+#mobile-nav.mobile-nav.open { opacity: 1; pointer-events: auto; }
+#mobile-nav .mobile-nav-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(88%, 360px);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--kf-ink);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5.25rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+}
+#mobile-nav.open .mobile-nav-panel { transform: translateX(0); }
+#mobile-nav .mobile-nav-panel > a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Lato', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.15s ease;
+}
+#mobile-nav .mobile-nav-panel > a:hover { color: #fff; padding-left: 0.25rem; background: rgba(255, 255, 255, 0.06); }
+#mobile-nav .mobile-nav-panel a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--kf-underline); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+#mobile-nav .mobile-nav-panel > a.mobile-nav-phone {
+  margin-top: 1.25rem;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#mobile-nav .mobile-nav-panel > a.nav-cta { margin-top: 0.75rem; padding: 0.9rem 1.25rem; font-size: 1.0625rem; border-bottom: 0; }
+
+/* Drawer program sub-links */
+#mobile-nav .mobile-subnav { display: flex; flex-direction: column; margin: 0.1rem 0 0.35rem 0.4rem; }
+#mobile-nav .mobile-subnav a {
   font-size: 1rem !important;
   font-weight: 600 !important;
-  color: rgba(255, 255, 255, 0.62) !important;
+  color: #d1d5db !important; /* 12:1 on ink */
   padding: 0.6rem 0 0.6rem 1rem !important;
   border-bottom: none !important;
-  border-left: 2px solid rgba(255, 255, 255, 0.18);
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  text-decoration: none;
 }
-.mobile-subnav a:hover { color: var(--kf-red) !important; border-left-color: var(--kf-red); padding-left: 1.15rem !important; }
-
+#mobile-nav .mobile-subnav a:hover { color: #fff !important; border-left-color: var(--kf-underline); }
 
 /* Open drawer: lift the bar above the drawer so the toggle (now a white X) stays
    reachable as the close button; the rest of the bar lets clicks through to the backdrop. */
-.nav-wrapper.nav-open {
+#main-nav.nav-wrapper.nav-open {
   z-index: 210; /* above every page's drawer (105, or 200 on /programs) */
   background: transparent !important;
+  border-bottom-color: transparent;
   box-shadow: none !important;
   backdrop-filter: none !important;
   pointer-events: none;
 }
-.nav-wrapper.nav-open .nav-logo { visibility: hidden; }
-.nav-wrapper.nav-open .nav-toggle { pointer-events: auto; }
-.nav-toggle[aria-expanded="true"] span { background: #fff !important; }
-.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
-.nav-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #1a1a1a; border-radius: 6px; }
+#main-nav.nav-open .nav-logo,
+#main-nav.nav-open .nav-cta-mobile { visibility: hidden; }
+#main-nav.nav-open .nav-toggle { pointer-events: auto; }
 
-/* The red "Contact us" pill keeps white text when the bar turns white on scroll
-   (the shared ".scrolled .nav-links a" rule made it #1a1a1a on red: 3.7:1). */
-.nav-wrapper .nav-links a.nav-cta,
-.nav-wrapper.scrolled .nav-links a.nav-cta { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  #main-nav .nav-dropdown-menu,
+  #mobile-nav.mobile-nav,
+  #mobile-nav .mobile-nav-panel,
+  #main-nav .nav-toggle span { transition: none; }
+}

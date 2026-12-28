@@ -280,3 +280,143 @@ test('internal links point at real pages', () => {
   }
   assert.deepEqual(bad, []);
 });
+
+/** What a visitor or a search result can read: visible text, plus title, meta description and alt text. */
+const readableText = (doc) => {
+  const body = doc
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<head[\s\S]*?<\/head>/i, ' ');
+  const alts = [...body.matchAll(/\balt="([^"]*)"/g)].map((m) => m[1]);
+  const text = body.replace(/<[^>]+>/g, ' ');
+  return decode([title(doc), metaContent(doc, 'name', 'description') || '', ...alts, text].join('\n')).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&mdash;/g, '\u2014');
+};
+
+test('the homepage has no em dashes in its visible text, title, meta description or alt text', () => {
+  const doc = html['/'];
+  const text = readableText(doc);
+  const hits = [...text.matchAll(/.{0,40}—.{0,40}/g)].map((m) => m[0].trim());
+  assert.deepEqual(hits, [], 'em dashes (—) on the homepage');
+  assert.ok(!/—/.test(title(doc)), 'em dash in <title>');
+  assert.ok(!/—/.test(metaContent(doc, 'name', 'description')), 'em dash in the meta description');
+});
+
+/** The real Google reviews listed on /reviews (src/pages/reviews.astro): [{ name, date, text }]. */
+const REAL_REVIEWS = (() => {
+  const src = readFileSync(join(ROOT, 'src/pages/reviews.astro'), 'utf8');
+  const start = src.indexOf('var REVIEWS = [');
+  assert.ok(start > 0, 'REVIEWS list not found in src/pages/reviews.astro');
+  return Function(`return ${src.slice(start + 'var REVIEWS = '.length, src.indexOf('];', start) + 1)}`)();
+})();
+
+test('homepage reviews are real Google reviews from /reviews, quoted word for word', () => {
+  const real = REAL_REVIEWS;
+  const cards = [...html['/'].matchAll(/<li class="kh-review"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  assert.ok(cards.length >= 3 && cards.length <= 6, `expected 3 to 6 homepage reviews, found ${cards.length}`);
+  for (const card of cards) {
+    const name = decode(card.match(/class="kh-review-name"[^>]*>([^<]*)</)?.[1] ?? '').trim();
+    const quote = decode(card.match(/<blockquote[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '')
+      .replace(/&ldquo;|&#8220;/g, '“')
+      .replace(/&rdquo;|&#8221;/g, '”')
+      .trim()
+      .replace(/^[“"]|[”"]$/g, '');
+    assert.ok(real.some((r) => r.name === name && r.text === quote), `homepage review from "${name}" does not match /reviews word for word`);
+  }
+});
+
+test('the homepage timetable at #schedule keeps every Lawnton session time and note', () => {
+  const doc = html['/'];
+  const section = doc.match(/<section[^>]*id="schedule"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.ok(section, '#schedule section missing');
+  const text = decode(section.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  const expect = [
+    'Monday – Friday Same times every weekday',
+    'Mornings 4:50 AM 5:40 AM 6:30 AM 7:30 AM Mon, Wed, Fri only 9:30 AM',
+    'Afternoons & Evenings 4:00 PM 4:50 PM 5:40 PM 6:30 PM Mon–Thu only',
+    'Weekend Mornings only',
+    'Saturday 5:30 AM 6:30 AM 7:30 AM 8:30 AM 9:15 AM',
+    'Sunday 7:00 AM',
+    "Weekday times stay the same Monday to Friday, so it's easy to lock training into your routine.",
+    'All sessions are coach-led from start to finish · Scaled to your level',
+  ];
+  for (const e of expect) assert.ok(text.includes(e), `timetable is missing "${e}"`);
+  for (const id of ['id="top"', 'id="contact"', 'id="programs"']) assert.ok(doc.includes(id), `homepage is missing ${id}`);
+  assert.ok(!/href="#(?!top"|contact"|schedule"|programs"|reviews"|main")[^"]*"/.test(doc.replace(/<script[\s\S]*?<\/script>/g, '')), 'homepage links to an anchor that is not on the page');
+});
+
+test('/contact review cards are real Google reviews from /reviews, quoted word for word', () => {
+  const cards = [...html['/contact'].matchAll(/<article class="gr-card"[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  assert.equal(cards.length, 6, 'expected 6 review cards on /contact');
+  for (const card of cards) {
+    const name = decode(card.match(/class="gr-card-name"[^>]*>([^<]*)</)?.[1] ?? '').trim();
+    const quote = decode(card.match(/class="gr-card-text"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '').trim();
+    assert.ok(REAL_REVIEWS.some((r) => r.name === name && r.text === quote), `/contact review from "${name}" does not match /reviews word for word`);
+  }
+});
+
+// Made-up reviewer names from earlier versions of the homepage and /contact.
+const PLACEHOLDER_REVIEWERS = [
+  'Anna Wilson', 'Teresa Santos', 'Natalie Bridge', 'Emily Mathews', 'Abigail Dela Cruz', 'Paul Welding', 'Sarah McKenzie',
+  'Mark Thompson', 'Lisa Kowalski', 'James Hartley', 'Rachel Moore', 'Daniel Curtis', 'Mick Thompson', 'Em Richardson', 'Dave Patterson',
+];
+
+test('no page shows a placeholder reviewer name that is not a real reviewer on /reviews', () => {
+  const realNames = new Set(REAL_REVIEWS.map((r) => r.name));
+  const fake = PLACEHOLDER_REVIEWERS.filter((n) => !realNames.has(n));
+  assert.ok(fake.length >= 13, 'most placeholder names are not real reviewers');
+  for (const [route, doc] of Object.entries(html)) {
+    if (route === '/reviews') continue;
+    for (const n of fake) assert.ok(!doc.includes(n), `${route} still shows placeholder reviewer "${n}"`);
+  }
+  // Natalie Bridge's review is real; wherever it is quoted it must use the full /reviews wording.
+  const natalie = REAL_REVIEWS.find((r) => r.name === 'Natalie Bridge').text;
+  for (const route of ['/programs/womens', '/womens-club']) {
+    const text = readableText(html[route]).replace(/\s+/g, ' ');
+    if (text.includes('Natalie Bridge')) assert.ok(text.includes(natalie), `${route}: Natalie Bridge's review is not word for word`);
+  }
+});
+
+test('every Google review count on every page says 365 (never 350+ or 500+)', () => {
+  const countRe = /\b(\d{3})\+?\s+(?:google\s+|five-star\s+|5-star\s+)*reviews\b|\brated 5\.0 by (\d{3})\+?/gi;
+  const bad = [];
+  for (const [route, doc] of Object.entries(html)) {
+    const text = [readableText(doc), metaContent(doc, 'property', 'og:description') || '', metaContent(doc, 'name', 'twitter:description') || '']
+      .join('\n')
+      .replace(/\s+/g, ' ');
+    for (const m of text.matchAll(countRe)) if ((m[1] || m[2]) !== '365') bad.push(`${route}: "${m[0]}"`);
+    if (/\b(350|500)\+\s*(?:google\s+|five-star\s+)*reviews/i.test(text)) bad.push(`${route}: 350+/500+ reviews`);
+    for (const m of doc.matchAll(/"(?:reviewCount|ratingCount)"\s*:\s*"?(\d+)/g)) if (m[1] !== '365') bad.push(`${route}: JSON-LD count ${m[1]}`);
+  }
+  assert.deepEqual(bad, []);
+  // Spot checks on the pages that used to say 350+ / 500+.
+  for (const route of ['/', '/about', '/contact', '/programs/mens', '/programs/bootcamp'])
+    assert.match(readableText(html[route]).replace(/\s+/g, ' '), /365\+ (?:Five-Star )?reviews/i, `${route} shows 365+ reviews`);
+});
+
+test('the homepage advertises no price', () => {
+  const doc = html['/'];
+  const hits = [...readableText(doc).matchAll(/.{0,30}\$\s?\d.{0,30}/g)].map((m) => m[0].trim());
+  assert.deepEqual(hits, [], 'dollar price in homepage text');
+  assert.ok(!/\$\s?\d/.test(doc), 'dollar figure anywhere in the homepage HTML');
+  assert.ok(!/\/\s?wk\b|per week/i.test(readableText(doc)), 'weekly price wording on the homepage');
+});
+
+test('footers link the sister sites: Knight Fitness Morayfield and Young Knights', () => {
+  const links = [
+    ['https://www.knightfitness-morayfield.com.au/', 'Knight Fitness Morayfield'],
+    ['https://www.youngknights.com.au/', 'Young Knights'],
+  ];
+  for (const [route, doc] of Object.entries(html)) {
+    if (!/<footer\b/.test(doc) || SPECIAL.has(route)) continue;
+    const footer = doc.match(/<footer\b[\s\S]*<\/footer>/)?.[0] ?? '';
+    if (!footer.includes('kf-foot') && route !== '/') continue;
+    for (const [href, text] of links) {
+      const a = (footer.match(new RegExp(`<a\\b[^>]*href="${href.replace(/[.\/]/g, '\\$&')}"[^>]*>([^<]*)</a>`, 'g')) || [])[0];
+      assert.ok(a, `${route}: footer has no link to ${href}`);
+      assert.ok(a.includes(text), `${route}: footer link to ${href} should read "${text}"`);
+      assert.match(a, /rel="noopener noreferrer"/, `${route}: ${href} needs rel="noopener noreferrer"`);
+    }
+  }
+  assert.ok(!html['/'].includes('knightfitness-morayfield.com.au/home'), 'old Morayfield /home URL is gone');
+});
