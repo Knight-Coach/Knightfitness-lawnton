@@ -405,6 +405,29 @@ test('/programs/mens: the explainer and member-story videos play their local H.2
   }
 });
 
+test("/programs/womens: Maria's member-story reel plays its local H.264 file", async () => {
+  for (const viewport of Object.values(VIEWPORTS)) {
+    const { page, context, errors } = await open('/programs/womens', viewport);
+    try {
+      const wrap = page.locator('.pp-video--reel');
+      assert.equal(await wrap.count(), 1);
+      await wrap.scrollIntoViewIfNeeded();
+      await wrap.locator('video').evaluate((v) => {
+        v.id = 'kf-test-maria';
+        v.muted = true;
+      });
+      await wrap.locator('.pp-video-overlay').click();
+      const v = await playVideo(page, '#kf-test-maria');
+      assert.equal(v.src, '/assets/lov/womens/video/maria-member-story-720.mp4');
+      assert.ok(v.w > 0 && v.h > 0);
+      assert.match(await wrap.getAttribute('class'), /playing/);
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test("/womens-club: Hannah's video plays from /assets/lov/videos/womens-club-hannah.mp4", async () => {
   for (const viewport of Object.values(VIEWPORTS)) {
     const { page, context, errors } = await open('/womens-club', viewport);

@@ -72,6 +72,22 @@
     .pp-video-overlay:hover .pp-video-play { transform: scale(1.08); }
     .pp-video-pill { background: rgba(0,0,0,0.65); color: white; font-weight: 700; font-size: 0.85rem; padding: 0.45rem 0.95rem; border-radius: 999px; letter-spacing: 0.04em; }
     .pp-video.playing .pp-video-overlay { display: none; }
+    /* Featured member reel (vertical testimonial) */
+    .pp-story { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 2.75rem; align-items: center; max-width: 960px; margin: 2rem auto 0; text-align: left; }
+    .pp-video.pp-video--reel { aspect-ratio: 9 / 16; max-width: 360px; width: 100%; }
+    .pp-video.pp-video--reel video { object-fit: contain; }
+    .pp-story-kicker { color: var(--w-accent, #C2185B); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .pp-story-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.95; letter-spacing: 0.01em; margin: 0 0 1rem; }
+    .pp-story-copy p { color: var(--kf-gray-dark); line-height: 1.65; margin: 0 0 0.9rem; }
+    .pp-story-quote { border-left: 4px solid var(--w-accent, #C2185B); padding: 0.2rem 0 0.2rem 1rem; margin: 1.2rem 0 1.4rem; font-weight: 700; font-size: 1.08rem; line-height: 1.45; }
+    .pp-story-quote span { display: block; margin-top: 0.4rem; font-weight: 600; font-size: 0.85rem; color: var(--kf-gray-dark); }
+    .pp-story-cta { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--w-accent, #C2185B); color: #fff; font-weight: 800; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 999px; letter-spacing: 0.02em; }
+    .pp-story-cta:hover { background: var(--w-accent2, #7A1F4B); }
+    @media (max-width: 760px) {
+      .pp-story { grid-template-columns: 1fr; gap: 1.6rem; text-align: center; }
+      .pp-video.pp-video--reel { margin: 0 auto; max-width: 340px; }
+      .pp-story-quote { text-align: left; }
+    }
     /* Pillar images */
     .pp-pillar img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.6rem; margin-bottom: 1rem; display: block; }
     /* Community banner (relocated group photo) */
