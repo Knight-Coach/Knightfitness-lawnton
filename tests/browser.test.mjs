@@ -374,9 +374,10 @@ test('/programs/mens: the explainer and member-story videos play their local H.2
       assert.ok(a.w > 0 && a.h > 0);
       await explainer.evaluate((v) => v.pause());
 
-      // Member stories: Lance's vertical reel, then the original story, each through the page's own overlay.
+      // Member stories: Lance's and Robbo's vertical reels, then the original story, each through the page's own overlay.
       const stories = [
-        ['.pp-video--reel', 'kf-test-reel', '/assets/lov/mens/video/lance-member-story-720.mp4'],
+        ['.pp-story:not(.pp-story--flip) .pp-video--reel', 'kf-test-reel', '/assets/lov/mens/video/lance-member-story-720.mp4'],
+        ['.pp-story--flip .pp-video--reel', 'kf-test-robbo', '/assets/lov/mens/video/robbo-member-story-720.mp4'],
         ['.pp-video-wrap > .pp-video', 'kf-test-story', '/assets/lov/mens/video/mens-member-story-720.mp4'],
       ];
       for (const [sel, id, src] of stories) {

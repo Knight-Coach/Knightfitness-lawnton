@@ -113,8 +113,14 @@
     .pp-story-quote span { display: block; margin-top: 0.4rem; font-weight: 600; font-size: 0.85rem; color: var(--kf-gray-dark); }
     .pp-story-cta { display: inline-flex; align-items: center; gap: 0.5rem; background: #b91c1c; color: #fff; font-weight: 800; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 999px; letter-spacing: 0.02em; }
     .pp-story-cta:hover { background: #991b1b; }
+    /* Second story: video on the right on desktop */
+    .pp-story--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); margin-top: 3.5rem; }
+    .pp-story--flip .pp-video--reel { order: 2; }
+    .pp-story-copy .pp-story-note { font-size: 0.78rem; color: var(--kf-gray-dark); margin: 1rem 0 0; }
     @media (max-width: 760px) {
       .pp-story { grid-template-columns: 1fr; gap: 1.6rem; text-align: center; }
+      .pp-story--flip { margin-top: 2.5rem; }
+      .pp-story--flip .pp-video--reel { order: 0; }
       .pp-video.pp-video--reel { margin: 0 auto; max-width: 340px; }
       .pp-story-quote { text-align: left; }
     }
